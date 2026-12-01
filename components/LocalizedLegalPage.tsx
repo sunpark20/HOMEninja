@@ -162,13 +162,13 @@ function appPrivacy(locale: Locale, id: string) {
       sections: locale === "ko" ? [
         { title: "1. 개인정보 수집", paragraphs: ["물을 마시는 개구리(이전 이름: 물을 마시는 새)는 개인정보를 수집하지 않습니다. 계정, 광고, 분석 SDK 또는 개발자 서버를 사용하지 않습니다."] },
         { title: "2. 기기 내 데이터", paragraphs: ["물 기록, 목표, 생활 시간과 알림 설정은 앱과 위젯이 함께 사용하는 iPhone의 로컬 App Group 컨테이너에만 저장됩니다."] },
-        { title: "3. 알림과 Apple 건강", paragraphs: ["알림은 기기에서 예약됩니다. Apple 건강 연동은 선택 사항이며 허용한 경우 새 물 기록을 건강 앱에 쓸 수 있지만 건강 데이터를 읽거나 개발자가 접근하지는 않습니다."] },
+        { title: "3. 알림과 Apple 건강", paragraphs: ["알림은 기기에서 예약됩니다. Apple 건강 연동은 선택 사항입니다. 허용한 경우 새 물 기록을 건강 앱에 저장할 수 있고, 물 기록 가져오기를 선택하면 수분 섭취 기록만 읽어 시각, 수분량과 중복 방지용 식별자를 기기에 저장합니다. 개발자는 건강 데이터에 접근할 수 없으며 광고, 분석, 데이터 마이닝에 사용하지 않습니다."] },
         { title: "4. 보관과 삭제", paragraphs: ["기록은 앱에서 삭제할 수 있습니다. 앱을 삭제하면 로컬 데이터가 제거되지만 이미 Apple 건강에 저장된 기록은 건강 앱에서 별도로 삭제해야 할 수 있습니다."] },
         { title: "5. 문의", paragraphs: [<>개인정보 관련 문의는 <a href="mailto:sun.park20@gmail.com">sun.park20@gmail.com</a>으로 연락해 주세요.</>] },
       ] : [
         { title: "1. Data collection", paragraphs: ["EatWater (The Frog That Drinks Water, formerly The Bird That Drinks Water) does not collect personal information. It uses no account, advertising, analytics SDK, or developer-operated server."] },
         { title: "2. On-device data", paragraphs: ["Water records, goals, schedule settings, and notification preferences stay in the local iPhone App Group container shared by the app and widget."] },
-        { title: "3. Notifications and Apple Health", paragraphs: ["Notifications are scheduled on the device. Apple Health integration is optional; with permission, new water entries may be written to Health. The app does not read Health data and the developer cannot access it."] },
+        { title: "3. Notifications and Apple Health", paragraphs: ["Notifications are scheduled on the device. Apple Health integration is optional; with permission, new water entries may be written to Health. If you choose to import water records, the app reads water intake only and stores the time, amount, and an identifier for preventing duplicates on your device. The developer cannot access Health data and does not use it for advertising, analytics, or data mining."] },
         { title: "4. Retention and deletion", paragraphs: ["Records can be deleted in the app. Uninstalling removes local data; records already saved in Apple Health may need to be removed there separately."] },
         { title: "5. Contact", paragraphs: [<>For privacy inquiries, contact <a href="mailto:sun.park20@gmail.com">sun.park20@gmail.com</a>.</>] },
       ],
@@ -245,6 +245,8 @@ function appPrivacy(locale: Locale, id: string) {
       ? pick(locale, "시행일: 2026년 10월 19일", "Effective date: October 19, 2026")
       : id === "callninja"
       ? pick(locale, "시행일: 2026년 10월 11일", "Effective date: October 11, 2026")
+      : id === "eatwater"
+      ? pick(locale, "시행일: 2026년 12월 1일", "Effective date: December 1, 2026")
       : pick(locale, "시행일: 2026년 8월 24일", "Effective date: August 24, 2026"),
   };
 }

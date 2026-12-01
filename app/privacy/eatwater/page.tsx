@@ -85,9 +85,12 @@ export default function EatWaterPrivacy() {
             </h2>
             <p>
               Apple 건강 연동은 선택 사항입니다. 연결하면 앱은 수분 기록 쓰기
-              권한만 요청하고, 연결 뒤 새로 남긴 양수 물 기록을 건강 앱에
-              저장합니다. 건강 데이터를 읽거나 가져오지 않으며, 연결 전 기록과
-              권한이 꺼진 동안의 기록을 나중에 보내지 않습니다. 개발자는 건강
+              권한을 요청하고, 연결 뒤 새로 남긴 양수 물 기록을 건강 앱에
+              저장합니다. 연결 전 기록과 권한이 꺼진 동안의 기록을 나중에 보내지
+              않습니다. 별도로 물 기록 가져오기를 선택하면 수분 읽기 권한을
+              요청하고 기록의 시각, 수분량과 중복 방지를 위한 식별자를 기기에
+              저장합니다. 앱에서 가져온 기록을 삭제해도 건강 앱의 원본은
+              보존되며 같은 기록을 다시 가져오지 않습니다. 개발자는 건강
               데이터에 접근하거나 광고, 분석, 데이터 마이닝에 사용하지 않습니다.
             </p>
           </section>
@@ -127,7 +130,7 @@ export default function EatWaterPrivacy() {
           </section>
 
           <p className="text-xs" style={{ color: "var(--c-meta)" }}>
-            시행일: 2026년 8월 22일
+            시행일: 2026년 12월 1일
           </p>
         </div>
 
@@ -197,10 +200,14 @@ export default function EatWaterPrivacy() {
             </h2>
             <p>
               Apple Health integration is optional. If connected, the app
-              requests write access for water only and saves new positive water
-              entries made after connection. It never reads or imports Health
-              data, and it never backfills entries made before connection or
-              while permission was off. The developer cannot access Health data
+              requests write access for water and saves new positive water
+              entries made after connection. It never backfills entries made
+              before connection or while permission was off. If you separately
+              choose to import water records, the app requests read access for
+              water and stores the time, amount, and an identifier for
+              preventing duplicates on the device. Deleting an imported entry
+              in the app keeps the original in Health, and the same entry is
+              not imported again. The developer cannot access Health data
               and does not use it for advertising, analytics, or data mining.
             </p>
           </section>
@@ -240,7 +247,7 @@ export default function EatWaterPrivacy() {
           </section>
 
           <p className="text-xs" style={{ color: "var(--c-meta)" }}>
-            Effective date: August 22, 2026
+            Effective date: December 1, 2026
           </p>
         </div>
 

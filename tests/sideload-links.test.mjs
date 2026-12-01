@@ -16,9 +16,9 @@ test('released sideload IPA is distinct from App Store without changing other ap
       let content;
       try { content = readFileSync(path.join(shipping, dir, 'shipping.yml'), 'utf8'); } catch { continue; }
       const manifest = yaml.load(content);
-      if (manifest.app.id === 'ytdi') {
-        manifest.release.ios = 'https://github.com/sunpark20/ytdi-releases/releases/latest';
-        manifest.app.status = 'released';
+      if (manifest.app.id === 'earth') {
+        delete manifest.store.ios;
+        manifest.release = { ios: 'https://github.com/example/sideload/releases/latest' };
       }
       mkdirSync(path.join(temp, 'shipping', dir), { recursive: true });
       writeFileSync(path.join(temp, 'shipping', dir, 'shipping.yml'), yaml.dump(manifest));
@@ -29,13 +29,13 @@ test('released sideload IPA is distinct from App Store without changing other ap
     execFileSync(process.execPath, [path.join(temp, 'scripts/sync-apps.mjs')], { env: { ...process.env, SHIPPING_ROOT: path.join(temp, 'shipping') } });
     const generated = readFileSync(path.join(temp, 'data/apps.generated.ts'), 'utf8');
     const apps = JSON.parse(generated.match(/= (\[[\s\S]*\]);/)[1]);
-    const ytdi = apps.find(app => app.id === 'ytdi');
-    assert.equal(ytdi.status, 'released');
-    assert.deepEqual(ytdi.downloads.find(link => link.platform === 'ios'), {
+    const sideload = apps.find(app => app.id === 'earth');
+    assert.equal(sideload.status, 'released');
+    assert.deepEqual(sideload.downloads.find(link => link.platform === 'ios'), {
       platform: 'ios', distribution: 'direct', label: 'IPA 다운로드',
-      url: 'https://github.com/sunpark20/ytdi-releases/releases/latest',
+      url: 'https://github.com/example/sideload/releases/latest',
     });
-    for (const app of apps.filter(app => app.id !== 'ytdi')) {
+    for (const app of apps.filter(app => app.id !== 'earth')) {
       for (const link of app.downloads.filter(link => link.platform === 'ios')) {
         assert.equal(link.distribution, 'store');
         assert.equal(link.label, 'App Store');

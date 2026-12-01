@@ -174,10 +174,10 @@ export const generatedApps: AppRegistryEntry[] = [
   },
   {
     "id": "eatwater",
-    "displayName": "The Bird That Drinks Water",
-    "displayNameKo": "물을 마시는 새",
-    "taglineKo": "물 마시는 시간을 알려주는 새",
-    "taglineEn": "A bird that reminds you when it is time to drink water",
+    "displayName": "The Frog That Drinks Water",
+    "displayNameKo": "물을 마시는 개구리",
+    "taglineKo": "물 마시는 시간을 알려주는 개구리",
+    "taglineEn": "A frog that reminds you when it is time to drink water",
     "platforms": [
       "ios"
     ],
@@ -216,13 +216,13 @@ export const generatedApps: AppRegistryEntry[] = [
       "macos"
     ],
     "minOS": "macOS 15.0+, Apple Silicon",
-    "version": "1.8.1",
+    "version": "1.8.2",
     "status": "released",
     "updatedAt": "2026.11",
     "downloads": [
       {
         "platform": "macos",
-        "url": "https://github.com/sunpark20/gnomon/releases/tag/v1.8.1",
+        "url": "https://github.com/sunpark20/gnomon/releases/tag/v1.8.2",
         "distribution": "direct",
         "label": "macOS 다운로드"
       }
@@ -453,40 +453,6 @@ export const generatedApps: AppRegistryEntry[] = [
         "en"
       ],
       "url": "https://github.com/sunpark20/errorreport/issues/new?template=yt-bulk-downloader-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown"
-    }
-  },
-  {
-    "id": "ytdi",
-    "displayName": "YTDI",
-    "displayNameKo": "YTDI",
-    "taglineKo": "불안정한 회선에서도 이어받는 iPhone 영상 보관 앱 · 사이드로드 공개 준비 중",
-    "taglineEn": "An iPhone media library that resumes interrupted downloads · sideload release in preparation",
-    "platforms": [
-      "ios"
-    ],
-    "minOS": "iOS 26.0+",
-    "version": "0.1.0",
-    "status": "unreleased",
-    "updatedAt": "2026.10",
-    "downloads": [
-      {
-        "platform": "web",
-        "url": "https://github.com/sunpark20/ytdi-releases",
-        "distribution": "web",
-        "label": "제품 소개 및 정책"
-      }
-    ],
-    "web": {
-      "privacy": "https://homeninja.vercel.app/privacy/ytdi",
-      "support": "https://homeninja.vercel.app/support/ytdi"
-    },
-    "reporting": {
-      "template": "ytdi-bug.yml",
-      "locales": [
-        "ko",
-        "en"
-      ],
-      "url": "https://github.com/sunpark20/errorreport/issues/new?template=ytdi-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown"
     }
   }
 ];

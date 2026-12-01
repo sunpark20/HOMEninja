@@ -1,6 +1,6 @@
 # 다음 세션 핸드오프
 
-> 갱신: 2026-11-15
+> 갱신: 2026-12-01
 
 ## 현재 상태
 
@@ -11,9 +11,10 @@
 ## 남은 일
 
 - `data/support.ts`의 `supportLinks`(Fairy, Buy me a coffee URL)와 실제 내역을 채운다.
-- `0.shipping/todayopen/shipping.yml`의 `app.status`가 sync 검증을 통과하지 못해
-  `node scripts/sync-apps.mjs --check`와 `tests/sideload-links.test.mjs` 3건이 실패한다
-  (이번 변경과 무관한 기존 문제).
+- eatwater 1.5가 출시되면 privacy/terms의 Apple 건강 조항에 가져오기(읽기)를 반영한다.
+  배포 중인 1.4는 쓰기 전용이고 스토어 이름도 아직 `물을 마시는 새`다.
+- ytdi는 `0.shipping`에서 빠져 목록에서 제외했다. privacy/support 링크는
+  `data/unlisted-apps.ts`로 유지한다.
 - Apple Watch 필터는 레지스트리에 watch 정보가 없어 넣지 않았다.
 - 375/768/1440px 시각 확인은 아직 하지 않았다.
 

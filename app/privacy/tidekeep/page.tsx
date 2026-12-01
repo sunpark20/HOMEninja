@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { appByID } from "@/data/apps";
+import { ytdi as app } from "@/data/unlisted-apps";
 
 export const metadata: Metadata = {
   title: "TideKeep 개인정보처리방침",
   description: "TideKeep privacy policy / TideKeep 개인정보처리방침",
 };
-
-const app = appByID("ytdi");
 
 export default function TideKeepPrivacy() {
   return (

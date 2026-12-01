@@ -25,7 +25,6 @@ const expectedIDs = new Set([
   "spamcall070",
   "todayopen",
   "yt-bulk-downloader",
-  "ytdi",
 ]);
 const validPlatforms = new Set(["ios", "android", "macos", "windows", "web"]);
 const privateMarkers = ["jangbogo", "restlocktimer", "ytninza", "YT-Chita-source-archive"];

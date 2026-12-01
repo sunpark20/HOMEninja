@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "물한잔 지원",
-  description: "물한잔(EatWater) 앱 지원 및 문의",
+  title: "물을 마시는 개구리 지원",
+  description: "물을 마시는 개구리(EatWater) 앱 지원 및 문의",
 };
 
 export default function EatWaterSupport() {
@@ -14,7 +14,7 @@ export default function EatWaterSupport() {
           className="text-3xl font-semibold tracking-tight font-[family-name:var(--font-display)]"
           style={{ color: "var(--c-title)" }}
         >
-          물한잔 지원
+          물을 마시는 개구리 지원
           <span
             className="block text-xl font-normal mt-1"
             style={{ color: "var(--c-dim)" }}
@@ -34,7 +34,7 @@ export default function EatWaterSupport() {
             >
               지원 환경
             </h2>
-            <p>물한잔은 iOS 26 이상을 사용하는 iPhone을 지원합니다.</p>
+            <p>물을 마시는 개구리(이전 이름: 물을 마시는 새)는 iOS 26 이상을 사용하는 iPhone을 지원합니다.</p>
           </section>
 
           <section>
@@ -48,7 +48,7 @@ export default function EatWaterSupport() {
             <p>
               문제나 제안은{" "}
               <a
-                href="mailto:sun.park20@gmail.com?subject=%EB%AC%BC%EC%9D%84%20%EB%A7%88%EC%8B%9C%EB%8A%94%20%EC%83%88%20%EB%AC%B8%EC%9D%98"
+                href="mailto:sun.park20@gmail.com?subject=%EB%AC%BC%EC%9D%84%20%EB%A7%88%EC%8B%9C%EB%8A%94%20%EA%B0%9C%EA%B5%AC%EB%A6%AC%20%EB%AC%B8%EC%9D%98"
                 className="underline underline-offset-2 hover:text-[var(--c-heading)] transition-colors"
               >
                 sun.park20@gmail.com

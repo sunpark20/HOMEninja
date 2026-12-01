@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { appByID } from "@/data/apps";
+import { ytdi as app } from "@/data/unlisted-apps";
 
 export const metadata: Metadata = {
   title: "TideKeep 지원",
   description: "TideKeep support / TideKeep 사용법과 문제 해결",
 };
-
-const app = appByID("ytdi");
 
 export default function TideKeepSupport() {
   return (

@@ -17,11 +17,10 @@ const expectedIDs = [
   "spamcall070",
   "todayopen",
   "yt-bulk-downloader",
-  "ytdi",
 ];
 const errorReportRoot = process.env.ERRORREPORT_ROOT
   ? new URL(`file://${process.env.ERRORREPORT_ROOT.replace(/\/$/, "")}/`)
-  : new URL("../../../errorreport/", import.meta.url);
+  : new URL("../../0.errorreport/", import.meta.url);
 
 function generatedApps() {
   const generated = readFileSync(new URL("../data/apps.generated.ts", import.meta.url), "utf8");

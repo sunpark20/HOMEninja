@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { appByID } from "@/data/apps";
+import { ytdi as app } from "@/data/unlisted-apps";
 
 export const metadata: Metadata = {
   title: "YTDI 지원",
   description: "ytdi support / ytdi 사용법과 문제 해결",
 };
-
-const app = appByID("ytdi");
 
 export default function YtdiSupport() {
   return (
@@ -15,7 +13,7 @@ export default function YtdiSupport() {
       <article className="max-w-2xl w-full space-y-10">
         <h1 className="text-3xl font-semibold tracking-tight font-[family-name:var(--font-display)]" style={{ color: "var(--c-title)" }}>YTDI 지원<span className="block text-xl font-normal mt-1" style={{ color: "var(--c-dim)" }}>YTDI Support</span></h1>
         <div className="space-y-7 text-sm leading-relaxed" style={{ color: "var(--c-body)" }}>
-          <section><h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>사이드로드 공개 준비 중</h2><p>YTDI는 iPhone·iOS 26 이상용 앱입니다. App Store 배포가 아닌 사용자 재서명용 IPA를 준비하고 있습니다. Google 공개 로그인과 외부 계정 실기기 설치 검증을 마친 뒤 공개하며, 현재 공개 다운로드는 제공하지 않습니다.</p><p className="mt-2"><a className="underline" href={app.downloads.find((link) => link.platform === "web")?.url ?? undefined}>공개 배포 저장소와 설치 안내</a>에서 진행 상태를 확인하세요.</p></section>
+          <section><h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>사이드로드 공개 준비 중</h2><p>YTDI는 iPhone·iOS 26 이상용 앱입니다. App Store 배포가 아닌 사용자 재서명용 IPA를 준비하고 있습니다. Google 공개 로그인과 외부 계정 실기기 설치 검증을 마친 뒤 공개하며, 현재 공개 다운로드는 제공하지 않습니다.</p><p className="mt-2"><a className="underline" href={app.distributionUrl}>공개 배포 저장소와 설치 안내</a>에서 진행 상태를 확인하세요.</p></section>
           <section><h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>설치·갱신·기존 데이터</h2><p>공개 후에는 IPA를 내려받아 본인의 Apple 계정으로 재서명해야 합니다. 서명 유효기간은 사용하는 계정과 설치 도구에 따라 다릅니다. 장기간 오프라인으로 사용하기 전에 유효기간을 확인하세요. 업데이트할 때는 같은 계정·앱 식별자로 덮어쓰고 앱을 삭제하지 마세요. 서명 계정이나 식별자가 바뀌면 기존 데이터가 이어지지 않을 수 있습니다.</p></section>
           <section><h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>Sideload release preparation</h2><p>YTDI requires an iPhone running iOS 26 or later. The user-resigned IPA will become available after public Google sign-in and installation with another Apple account are verified. There is no public IPA yet. Renew the signing profile before extended offline use. Update with the same signing account and app identifier without deleting the app to preserve local data.</p></section>
           <section><h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>시작하기</h2><p>큐에서 본인이 저장할 권리나 허가를 가진 영상 링크를 붙여넣고 화질을 선택하세요. 다운로드가 끝나면 다운로드받은 목록에 나타나며, 길게 눌러 새 목록으로 이동할 수 있습니다.</p></section>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { appByID, type AppRegistryEntry } from "@/data/apps";
+import { ytdi } from "@/data/unlisted-apps";
 import { localePath, localizedAppName, type Locale } from "@/i18n";
 
 type LegalSection = {
@@ -63,7 +64,7 @@ function pick<T>(locale: Locale, korean: T, english: T) {
   return locale === "ko" ? korean : english;
 }
 
-function reportLink(app: AppRegistryEntry, text: string) {
+function reportLink(app: { reporting: Pick<AppRegistryEntry["reporting"], "url"> }, text: string) {
   return <a href={app.reporting.url} rel="noreferrer" target="_blank">{text}</a>;
 }
 
@@ -126,7 +127,7 @@ function homePrivacy(locale: Locale) {
 }
 
 function appPrivacy(locale: Locale, id: string) {
-  const app = appByID(id === "tidekeep" ? "ytdi" : id);
+  const app = id === "tidekeep" || id === "ytdi" ? ytdi : appByID(id);
   const copy = {
     callninja: {
       title: pick(locale, "콜닌자 개인정보처리방침", "CallNinja Privacy Policy"),
@@ -157,15 +158,15 @@ function appPrivacy(locale: Locale, id: string) {
       ],
     },
     eatwater: {
-      title: pick(locale, "물을 마시는 새 개인정보처리방침", "EatWater Privacy Policy"),
+      title: pick(locale, "물을 마시는 개구리 개인정보처리방침", "EatWater Privacy Policy"),
       sections: locale === "ko" ? [
-        { title: "1. 개인정보 수집", paragraphs: ["물을 마시는 새는 개인정보를 수집하지 않습니다. 계정, 광고, 분석 SDK 또는 개발자 서버를 사용하지 않습니다."] },
+        { title: "1. 개인정보 수집", paragraphs: ["물을 마시는 개구리(이전 이름: 물을 마시는 새)는 개인정보를 수집하지 않습니다. 계정, 광고, 분석 SDK 또는 개발자 서버를 사용하지 않습니다."] },
         { title: "2. 기기 내 데이터", paragraphs: ["물 기록, 목표, 생활 시간과 알림 설정은 앱과 위젯이 함께 사용하는 iPhone의 로컬 App Group 컨테이너에만 저장됩니다."] },
         { title: "3. 알림과 Apple 건강", paragraphs: ["알림은 기기에서 예약됩니다. Apple 건강 연동은 선택 사항이며 허용한 경우 새 물 기록을 건강 앱에 쓸 수 있지만 건강 데이터를 읽거나 개발자가 접근하지는 않습니다."] },
         { title: "4. 보관과 삭제", paragraphs: ["기록은 앱에서 삭제할 수 있습니다. 앱을 삭제하면 로컬 데이터가 제거되지만 이미 Apple 건강에 저장된 기록은 건강 앱에서 별도로 삭제해야 할 수 있습니다."] },
         { title: "5. 문의", paragraphs: [<>개인정보 관련 문의는 <a href="mailto:sun.park20@gmail.com">sun.park20@gmail.com</a>으로 연락해 주세요.</>] },
       ] : [
-        { title: "1. Data collection", paragraphs: ["EatWater does not collect personal information. It uses no account, advertising, analytics SDK, or developer-operated server."] },
+        { title: "1. Data collection", paragraphs: ["EatWater (The Frog That Drinks Water, formerly The Bird That Drinks Water) does not collect personal information. It uses no account, advertising, analytics SDK, or developer-operated server."] },
         { title: "2. On-device data", paragraphs: ["Water records, goals, schedule settings, and notification preferences stay in the local iPhone App Group container shared by the app and widget."] },
         { title: "3. Notifications and Apple Health", paragraphs: ["Notifications are scheduled on the device. Apple Health integration is optional; with permission, new water entries may be written to Health. The app does not read Health data and the developer cannot access it."] },
         { title: "4. Retention and deletion", paragraphs: ["Records can be deleted in the app. Uninstalling removes local data; records already saved in Apple Health may need to be removed there separately."] },
@@ -249,7 +250,7 @@ function appPrivacy(locale: Locale, id: string) {
 }
 
 function appSupport(locale: Locale, id: string) {
-  const app = appByID(id === "tidekeep" ? "ytdi" : id);
+  const app = id === "tidekeep" || id === "ytdi" ? ytdi : appByID(id);
   const report = (text: string) => reportLink(app, text);
   const pages: Record<string, { title: string; sections: LegalSection[] }> = {
     earth: {
@@ -263,12 +264,12 @@ function appSupport(locale: Locale, id: string) {
       ],
     },
     eatwater: {
-      title: pick(locale, "물을 마시는 새 지원", "EatWater Support"),
+      title: pick(locale, "물을 마시는 개구리 지원", "EatWater Support"),
       sections: locale === "ko" ? [
-        { title: "지원 환경", paragraphs: ["물을 마시는 새는 iOS 26 이상을 사용하는 iPhone을 지원합니다."] },
+        { title: "지원 환경", paragraphs: ["물을 마시는 개구리(이전 이름: 물을 마시는 새)는 iOS 26 이상을 사용하는 iPhone을 지원합니다."] },
         { title: "개발자 및 문의", paragraphs: [<>문제나 제안은 <a href="mailto:sun.park20@gmail.com">sun.park20@gmail.com</a>으로 보내 주세요. iPhone 모델, iOS 버전, 문제가 발생한 기능과 재현 순서를 함께 알려 주세요.</>] },
       ] : [
-        { title: "Supported environment", paragraphs: ["EatWater supports iPhone devices running iOS 26 or later."] },
+        { title: "Supported environment", paragraphs: ["EatWater (The Frog That Drinks Water, formerly The Bird That Drinks Water) supports iPhone devices running iOS 26 or later."] },
         { title: "Developer and contact", paragraphs: [<>For questions or suggestions, contact <a href="mailto:sun.park20@gmail.com">sun.park20@gmail.com</a>. Include your iPhone model, iOS version, affected feature, and reproduction steps.</>] },
       ],
     },
@@ -307,12 +308,12 @@ function appSupport(locale: Locale, id: string) {
     ytdi: {
       title: pick(locale, "YTDI 지원", "YTDI Support"),
       sections: locale === "ko" ? [
-        { title: "사이드로드 공개 준비 중", paragraphs: ["iPhone·iOS 26 이상용 사용자 재서명 IPA를 준비하고 있습니다. App Store 앱이 아닙니다. Google 공개 로그인과 외부 Apple 계정 실기기 설치 검증 후 공개합니다. 현재 내려받을 수 있는 IPA는 없습니다.", <a key="distribution" href={app.downloads.find(link => link.platform === "web")?.url ?? undefined}>공개 배포 저장소와 설치 안내</a>] },
+        { title: "사이드로드 공개 준비 중", paragraphs: ["iPhone·iOS 26 이상용 사용자 재서명 IPA를 준비하고 있습니다. App Store 앱이 아닙니다. Google 공개 로그인과 외부 Apple 계정 실기기 설치 검증 후 공개합니다. 현재 내려받을 수 있는 IPA는 없습니다.", <a key="distribution" href={ytdi.distributionUrl}>공개 배포 저장소와 설치 안내</a>] },
         { title: "설치·갱신·기존 데이터", paragraphs: ["공개 후에는 자신의 Apple 계정으로 IPA를 재서명해야 합니다. 서명 유효기간은 계정·설치 도구에 따라 다릅니다. 장기간 오프라인 사용 전 갱신하고, 업데이트 시 같은 계정·앱 식별자로 덮어쓰세요. 앱 삭제는 다운로드와 진행 상태를 지우며, 다른 서명 계정이나 식별자로 설치하면 기존 데이터가 이어지지 않을 수 있습니다."] },
         { title: "시작하기와 연결 복구", paragraphs: ["본인이 저장할 권리나 허가를 가진 영상 링크를 붙여넣고 화질을 선택하세요. 연결이 돌아오면 같은 위치에서 이어받습니다. 앱을 강제 종료했다면 다시 열어 주세요."] },
         { title: "문제 신고", paragraphs: [<>버전과 재현 순서를 적어 {report(labels.ko.report)}으로 알려 주세요. 개인정보와 원본 로그는 게시하지 마세요.</>] },
       ] : [
-        { title: "Sideload release preparation", paragraphs: ["A user-resigned IPA for iPhone on iOS 26 or later is in preparation. This is not an App Store app. Public Google sign-in and installation with another Apple account must pass verification before release. No public IPA is available yet.", <a key="distribution" href={app.downloads.find(link => link.platform === "web")?.url ?? undefined}>Public distribution repository and installation guide</a>] },
+        { title: "Sideload release preparation", paragraphs: ["A user-resigned IPA for iPhone on iOS 26 or later is in preparation. This is not an App Store app. Public Google sign-in and installation with another Apple account must pass verification before release. No public IPA is available yet.", <a key="distribution" href={ytdi.distributionUrl}>Public distribution repository and installation guide</a>] },
         { title: "Installation, renewal, and existing data", paragraphs: ["After release, resign the IPA with your own Apple account. Signing validity depends on the account and installation tool. Renew before extended offline use and update with the same signing account and app identifier without uninstalling. Removing the app deletes downloads and progress; another signing identity or app identifier may not preserve existing data."] },
         { title: "Getting started and reconnecting", paragraphs: ["Paste a media link you own or are authorized to save and choose a format. The queue resumes from the received offset when the connection returns. Reopen the app after force-quitting."] },
         { title: "Problem reports", paragraphs: [<>Include the version and reproduction steps in the {report(labels.en.report)}. Never post personal information or raw logs.</>] },
@@ -324,18 +325,18 @@ function appSupport(locale: Locale, id: string) {
 
 function eatwaterTerms(locale: Locale) {
   return {
-    title: pick(locale, "물을 마시는 새 이용약관", "EatWater Terms of Service"),
-    subtitle: pick(locale, "The Bird That Drinks Water", "The Bird That Drinks Water"),
+    title: pick(locale, "물을 마시는 개구리 이용약관", "EatWater Terms of Service"),
+    subtitle: pick(locale, "The Frog That Drinks Water", "The Frog That Drinks Water"),
     effectiveDate: pick(locale, "시행일: 2026년 9월 20일", "Effective date: September 20, 2026"),
     sections: locale === "ko" ? [
-      { title: "1. 서비스", paragraphs: ["물을 마시는 새는 사용자가 설정한 목표와 생활 시간에 맞춰 물 섭취를 기록하고 기기 내 알림을 예약하는 iPhone 앱입니다. 현재 구독, 인앱 구매와 광고는 없습니다."] },
+      { title: "1. 서비스", paragraphs: ["물을 마시는 개구리(이전 이름: 물을 마시는 새)는 사용자가 설정한 목표와 생활 시간에 맞춰 물 섭취를 기록하고 기기 내 알림을 예약하는 iPhone 앱입니다. 현재 구독, 인앱 구매와 광고는 없습니다."] },
       { title: "2. 건강 관련 안내", paragraphs: ["이 앱은 의료기기나 의료 서비스가 아니며 진단, 치료 또는 개인별 의학적 조언을 제공하지 않습니다. 건강 상태에 관한 의문은 의료 전문가와 상담해 주세요."] },
       { title: "3. 데이터와 Apple 건강", paragraphs: ["데이터 처리 방식은 개인정보처리방침에 설명되어 있습니다. Apple 건강 연동은 선택 사항이며 허용한 경우 새 수분 섭취량을 쓸 수 있습니다."] },
       { title: "4. 이용자의 책임", paragraphs: ["사용자는 기기, 알림 권한, 목표와 기록을 관리할 책임이 있습니다. 알림은 iOS 권한이나 집중 모드에 따라 지연될 수 있습니다."] },
       { title: "5. 제공과 변경", paragraphs: ["개발자는 안정성과 품질을 위해 앱을 수정하거나 업데이트할 수 있습니다. 앱은 법이 허용하는 범위에서 현재 상태로 제공됩니다."] },
       { title: "6. 개발자 및 문의", paragraphs: [<>개발자: sunguk park. 문의: <a href="mailto:sun.park20@gmail.com">sun.park20@gmail.com</a>.</>] },
     ] : [
-      { title: "1. Service", paragraphs: ["EatWater is an iPhone app for logging water intake and scheduling on-device reminders around goals and waking hours set by the user. It currently has no subscriptions, in-app purchases, or advertising."] },
+      { title: "1. Service", paragraphs: ["EatWater (The Frog That Drinks Water, formerly The Bird That Drinks Water) is an iPhone app for logging water intake and scheduling on-device reminders around goals and waking hours set by the user. It currently has no subscriptions, in-app purchases, or advertising."] },
       { title: "2. Health disclaimer", paragraphs: ["The app is not a medical device or medical service and does not provide diagnosis, treatment, or personalized medical advice. Consult a qualified healthcare professional about your health."] },
       { title: "3. Data and Apple Health", paragraphs: ["Data practices are described in the Privacy Policy. Apple Health integration is optional; with permission, the app may write new water entries to Health."] },
       { title: "4. Your responsibilities", paragraphs: ["You are responsible for your device, notification permissions, goals, and records. Notifications may be delayed by iOS permissions or Focus modes."] },
@@ -358,7 +359,7 @@ function genericSupport(locale: Locale) {
 }
 
 function appsWithSupport(locale: Locale): LegalAction[] {
-  return ["earth", "eatwater", "gnomon", "quick-quit", "ytdi"].flatMap((id) => {
+  return ["earth", "eatwater", "gnomon", "quick-quit"].flatMap((id) => {
     const app = appByID(id);
     return app.web.support ? [{ href: localePath(locale, new URL(app.web.support).pathname), label: `${localizedAppName(app, locale)} ${labels[locale].support}` }] : [];
   });

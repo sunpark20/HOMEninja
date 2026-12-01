@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "물을 마시는 새 이용약관",
-  description: "물을 마시는 새(EatWater) 앱 이용약관 / Terms of Service",
+  title: "물을 마시는 개구리 이용약관",
+  description: "물을 마시는 개구리(EatWater) 앱 이용약관 / Terms of Service",
 };
 
 export default function EatWaterTerms() {
@@ -14,12 +14,12 @@ export default function EatWaterTerms() {
           className="text-3xl font-semibold tracking-tight font-[family-name:var(--font-display)]"
           style={{ color: "var(--c-title)" }}
         >
-          물을 마시는 새 이용약관
+          물을 마시는 개구리 이용약관
           <span
             className="block text-xl font-normal mt-1"
             style={{ color: "var(--c-dim)" }}
           >
-            The Bird That Drinks Water / EatWater Terms of Service
+            The Frog That Drinks Water / EatWater Terms of Service
           </span>
         </h1>
 
@@ -31,7 +31,7 @@ export default function EatWaterTerms() {
           <section>
             <h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>1. 서비스</h2>
             <p>
-              물을 마시는 새는 사용자가 직접 설정한 목표와 생활 시간에 맞춰 물 섭취를 기록하고
+              물을 마시는 개구리(이전 이름: 물을 마시는 새)는 사용자가 직접 설정한 목표와 생활 시간에 맞춰 물 섭취를 기록하고
               기기 내 알림을 예약하는 iPhone 앱입니다. 앱은 무료이며 현재 구독, 인앱 구매,
               광고를 제공하지 않습니다.
             </p>
@@ -105,7 +105,7 @@ export default function EatWaterTerms() {
           <section>
             <h2 className="text-lg font-medium mb-2" style={{ color: "var(--c-heading)" }}>1. Service</h2>
             <p>
-              The Bird That Drinks Water (EatWater) is an iPhone app for logging water intake and
+              The Frog That Drinks Water (EatWater, formerly The Bird That Drinks Water) is an iPhone app for logging water intake and
               scheduling on-device reminders around goals and waking hours set by the user. The app
               is free and currently has no subscriptions, in-app purchases, or advertising.
             </p>

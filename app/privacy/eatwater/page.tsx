@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "물을 마시는 새 개인정보처리방침",
-  description: "물을 마시는 새(EatWater) 앱 개인정보처리방침",
+  title: "물을 마시는 개구리 개인정보처리방침",
+  description: "물을 마시는 개구리(EatWater) 앱 개인정보처리방침",
 };
 
 export default function EatWaterPrivacy() {
@@ -14,7 +14,7 @@ export default function EatWaterPrivacy() {
           className="text-3xl font-semibold tracking-tight font-[family-name:var(--font-display)]"
           style={{ color: "var(--c-title)" }}
         >
-          물을 마시는 새 개인정보처리방침
+          물을 마시는 개구리 개인정보처리방침
           <span
             className="block text-xl font-normal mt-1"
             style={{ color: "var(--c-dim)" }}
@@ -42,7 +42,7 @@ export default function EatWaterPrivacy() {
               1. 개인정보 수집
             </h2>
             <p>
-              물을 마시는 새는 개인정보를 수집하지 않습니다. 계정, 개발자 서버,
+              물을 마시는 개구리(이전 이름: 물을 마시는 새)는 개인정보를 수집하지 않습니다. 계정, 개발자 서버,
               광고, 제3자 분석 도구를 사용하지 않으며 개발자가 앱에서 입력한
               정보에 접근하지 않습니다.
             </p>
@@ -257,7 +257,7 @@ export default function EatWaterPrivacy() {
             className="text-sm transition-colors duration-200 hover:text-[var(--c-heading)]"
             style={{ color: "var(--c-dim)" }}
           >
-            물을 마시는 새 지원
+            물을 마시는 개구리 지원
           </Link>
           <Link
             href="/terms/eatwater"

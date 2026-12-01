@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { appByID } from "@/data/apps";
+import { ytdi as app } from "@/data/unlisted-apps";
 
 export const metadata: Metadata = {
   title: "YTDI 개인정보처리방침",
   description: "ytdi privacy policy / YTDI 개인정보처리방침",
 };
-
-const app = appByID("ytdi");
 
 export default function YtdiPrivacy() {
   return (

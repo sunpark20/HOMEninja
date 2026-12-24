@@ -464,7 +464,7 @@ ADR-008, ADR-010, ADR-014, ADR-015, ADR-016의 유효한 원칙은 유지하되,
 
 - 고양이의 주인은 Apple의 `appTransactionId`다. 후원액은 더해 나가지 않고 매번 Apple의 전체 거래로 다시 센다.
 - 새 별명과 한마디는 `*_pending`에 두고 확인한 뒤에만 공개한다.
-- 실제 행성은 `cloudflare/`의 Worker와 D1이 맡는다. Vercel 무료 요금제가 비상업용만 허용해서다. 홈은 Vercel에 그대로 두고, `app/api/planet`은 백업으로 남긴다. Vercel에서 쓰려면 SQLite 호환 저장소를 연결해야 한다.
+- 실제 행성은 `cloudflare/`의 Worker와 D1이 맡는다. Vercel 무료 요금제가 비상업용만 허용해서다. 홈은 Vercel에 그대로 두고, `app/api/planet`은 백업으로 남긴다. Vercel에서 쓰려면 SQLite 호환 저장소를 연결해야 하며, 그 전까지 Vercel의 `/planet`은 Cloudflare로 넘긴다.
 - 가상 스토어의 증명은 서명을 확인할 수 없으므로 내 컴퓨터(`npm run planet`, `next dev`)에서만 받는다. `LOCAL` 값을 배포 설정에 넣지 않는다.
 - 행성은 `public/planet`의 정적 페이지이고 `/api/planet/cats`만 읽는다. 이 목록은 5분마다 한 번 만들어 D1의 한 줄에 두며 후원 금액을 담지 않는다.
 - 개발자는 `/planet/admin`에서 별명을 승인하고 신고를 처리한다.

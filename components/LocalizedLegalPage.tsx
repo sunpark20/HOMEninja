@@ -202,11 +202,15 @@ function appPrivacy(locale: Locale, id: string) {
       sections: locale === "ko" ? [
         { title: "1. 수집 정보", paragraphs: ["SpamCall070은 연락처나 통화 내용을 수집하지 않습니다. 사용자가 신고를 선택한 경우에만 기기 모델, iOS 버전, 앱 버전과 제한된 오류 정보가 전송될 수 있습니다."] },
         { title: "2. 이용 목적", paragraphs: ["선택적으로 전송된 오류 정보는 문제 해결과 앱 개선에만 사용합니다."] },
-        { title: "3. 문의", paragraphs: [<>개인정보 관련 문의는 <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>으로 연락해 주세요.</>] },
+        { title: "3. 개발자 후원", paragraphs: ["앱에서 개발자를 후원할 수 있는 버전에서는 결제를 Apple이 처리합니다. 개발자는 구매자의 이름이나 결제 수단 정보를 받지 않습니다.", "월 후원 혜택을 켜고 끄기 위한 구독 상태는 기기에서만 확인하며 개발자의 서버로 보내지 않습니다."] },
+        { title: "4. 기능 제안 메일", paragraphs: ["월 후원자가 기능 제안을 선택하면 사용자의 메일 앱이 열립니다. 사용자가 메일을 보낸 경우에만 이메일 주소, 작성한 내용, 앱 버전, iOS 버전이 개발자에게 전달됩니다.", "받은 내용은 제안을 검토하고 답하는 데만 사용합니다. 삭제를 원하면 아래 연락처로 알려 주세요."] },
+        { title: "5. 문의", paragraphs: [<>개인정보 관련 문의는 <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>으로 연락해 주세요.</>] },
       ] : [
         { title: "1. Information collected", paragraphs: ["SpamCall070 does not collect contacts or call contents. If the user chooses to report a problem, the report may include device model, iOS version, app version, and limited error information."] },
         { title: "2. Use", paragraphs: ["Optional error information is used only to troubleshoot and improve the app."] },
-        { title: "3. Contact", paragraphs: [<>For privacy inquiries, contact <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>.</>] },
+        { title: "3. Supporting the developer", paragraphs: ["In versions that let you support the developer, payments are processed by Apple. The developer does not receive the buyer's name or payment method.", "The subscription status used to turn supporter benefits on and off is checked only on your device and is not sent to a developer server."] },
+        { title: "4. Feature suggestion emails", paragraphs: ["When a monthly supporter chooses to suggest a feature, the user's own mail app opens. Only if the user sends the email does the developer receive the email address, the message, the app version, and the iOS version.", "These are used only to review and reply to the suggestion. To have them deleted, contact the address below."] },
+        { title: "5. Contact", paragraphs: [<>For privacy inquiries, contact <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>.</>] },
       ],
     },
     tidekeep: {
@@ -241,7 +245,9 @@ function appPrivacy(locale: Locale, id: string) {
   return {
     ...copy[id as keyof typeof copy],
     subtitle: pick(locale, "개인정보처리방침", "Privacy policy"),
-    effectiveDate: id === "ytdi"
+    effectiveDate: id === "spamcall070"
+      ? pick(locale, "시행일: 2026년 12월 24일", "Effective date: December 24, 2026")
+      : id === "ytdi"
       ? pick(locale, "시행일: 2026년 10월 19일", "Effective date: October 19, 2026")
       : id === "callninja"
       ? pick(locale, "시행일: 2026년 10월 11일", "Effective date: October 11, 2026")

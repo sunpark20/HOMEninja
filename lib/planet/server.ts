@@ -1,17 +1,15 @@
 import { Environment } from "@apple/app-store-server-library";
 import { createApple } from "./apple.ts";
-import { createPlanet, type Database, type Planet, SCHEMA } from "./planet.ts";
+import { createPlanet, type Database, type Planet } from "./planet.ts";
 
 /** `next dev`로 내 컴퓨터에서 돌릴 때만 참이다. 가상 스토어의 증명은 서명을 확인할 수 없어 이때만 받는다. */
 const isLocal = process.env.NODE_ENV === "development" && !process.env.VERCEL;
 
 async function openDatabase(): Promise<Database> {
-  // 배포용 저장소는 허락받은 뒤 연결한다(spamcall070 docs/PLAN.md 7단계).
+  // 실제 행성은 Cloudflare(cloudflare/)에 있다. Vercel을 쓰게 되면 여기에 SQLite 호환 저장소를 연결한다.
   if (!isLocal) throw new Error("저장소가 연결되지 않았습니다.");
-  const { PGlite } = await import("@electric-sql/pglite");
-  const db = new PGlite(".planet-data");
-  await db.exec(SCHEMA);
-  return db as unknown as Database;
+  const { openSqlite } = await import("./sqlite.ts");
+  return openSqlite(".planet-data.sqlite");
 }
 
 async function start(): Promise<Planet> {

@@ -5,14 +5,14 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { PGlite } from "@electric-sql/pglite";
 import { createApple, InvalidProof } from "../lib/planet/apple.ts";
 import { planetApps } from "../lib/planet/apps.ts";
 import { summarize } from "../lib/planet/donations.ts";
 import { handlers } from "../lib/planet/http.ts";
 import { parseLook } from "../lib/planet/looks.ts";
-import { createPlanet, SCHEMA } from "../lib/planet/planet.ts";
+import { createPlanet } from "../lib/planet/planet.ts";
 import { issueToken, readToken, SESSION_MS } from "../lib/planet/session.ts";
+import { openSqlite } from "../lib/planet/sqlite.ts";
 
 const app = planetApps[0];
 const TIP = "com.spamcall070.app.tip.5000";
@@ -32,8 +32,7 @@ const purchase = (environment, transactionId, productId, extra = {}) => ({
 
 /** 거래 목록을 마음대로 바꿀 수 있는 가짜 Apple */
 async function setup() {
-  const db = new PGlite();
-  await db.exec(SCHEMA);
+  const db = openSqlite(":memory:");
   const state = { now: NOW, transactions: [], asked: 0 };
   const owner = (id) => ({ app, environment: "Production", appTransactionId: id });
   const apple = {
@@ -131,8 +130,11 @@ test("public list has only approved text and no amounts", async () => {
   assert.deepEqual([cat.nick, cat.word], ["제주바람", "안녕"]);
 
   state.now += 2000;
+  assert.equal((await planet.list()).cats[0].word, "안녕", "5분 동안은 만들어 둔 목록을 준다");
+  state.now += 5 * 60_000;
   assert.equal((await planet.list()).cats[0].word, "");
   await db.query("UPDATE cats SET environment = 'Sandbox'");
+  state.now += 5 * 60_000;
   assert.deepEqual(await planet.list(), { count: 0, cats: [] });
 });
 

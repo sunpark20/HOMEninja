@@ -457,17 +457,18 @@ ADR-008, ADR-010, ADR-014, ADR-015, ADR-016의 유효한 원칙은 유지하되,
 
 ### ADR-023: 고양이 행성 접수 창구
 
-**상태**: 로컬에서만 구현 (2026-12-24). 배포 전
+**상태**: Cloudflare Worker `cat-planet`으로 배포 (2026-12-24). 실제 후원 연결 전
 
 **결정**: 앱 후원자의 고양이를 저장하는 `/api/planet/*`를 이 프로젝트에 둔다. 코드는 `lib/planet`에 모으고
 표준 Request, Response만 써서 다른 곳으로 옮길 수 있게 한다. 단계와 결정은 spamcall070 저장소의 `docs/PLAN.md`에 있다.
 
 - 고양이의 주인은 Apple의 `appTransactionId`다. 후원액은 더해 나가지 않고 매번 Apple의 전체 거래로 다시 센다.
 - 새 별명과 한마디는 `*_pending`에 두고 확인한 뒤에만 공개한다.
-- 가상 스토어의 증명은 서명을 확인할 수 없으므로 `next dev`에서만 받는다.
-- 행성은 `public/planet`의 정적 페이지이고 `/api/planet/cats`만 읽는다. 이 목록은 CDN이 답하며 후원 금액을 담지 않는다.
+- 실제 행성은 `cloudflare/`의 Worker와 D1이 맡는다. Vercel 무료 요금제가 비상업용만 허용해서다. 홈은 Vercel에 그대로 두고, `app/api/planet`은 백업으로 남긴다. Vercel에서 쓰려면 SQLite 호환 저장소를 연결해야 한다.
+- 가상 스토어의 증명은 서명을 확인할 수 없으므로 내 컴퓨터(`npm run planet`, `next dev`)에서만 받는다. `LOCAL` 값을 배포 설정에 넣지 않는다.
+- 행성은 `public/planet`의 정적 페이지이고 `/api/planet/cats`만 읽는다. 이 목록은 5분마다 한 번 만들어 D1의 한 줄에 두며 후원 금액을 담지 않는다.
 - 개발자는 `/planet/admin`에서 별명을 승인하고 신고를 처리한다.
 - 행성 페이지에는 홈이나 결제 링크를 두지 않는다. 홈의 후원하기 서랍이 앱 밖 결제로 이어질 수 있다(심사 지침 3.1.1).
 - 앱을 더할 때는 `lib/planet/apps.ts`를 고친다. 행성 페이지의 개인정보 링크는 지금 spamcall070 것이다.
 
-**남은 일**: 배포용 저장소, Apple API 키, `PLANET_SECRET`, `PLANET_ADMIN_PASSWORD`. Vercel 무료 요금제는 비상업용만 허용한다.
+**남은 일**: Apple API 키 3개를 Worker의 비밀값으로 넣기, 알림 주소 등록.

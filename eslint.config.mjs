@@ -5,6 +5,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  { ignores: ["cloudflare/.wrangler/**", "cloudflare/.assets/**"] },
   ...compat.extends("next/core-web-vitals"),
 ];
 

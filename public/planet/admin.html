@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>고양이 행성 확인</title>
+<style>
+*{box-sizing:border-box}body{max-width:640px;margin:0 auto;padding:24px 16px;background:#f7f4ea;color:#28301f;font:16px/1.5 -apple-system,"Apple SD Gothic Neo",sans-serif}
+h1{font-size:22px;margin:0 0 16px}form{display:flex;gap:8px}input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #8b937f;border-radius:12px;font:inherit}
+button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:#e2eef1;color:#1f5366;font:inherit;font-weight:600;cursor:pointer}button.yes{background:#28647a;color:#fff}
+article{margin-top:12px;padding:16px;border-radius:16px;background:#fffef8}article p{margin:0 0 10px}article div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}b{flex:1 1 140px;overflow-wrap:anywhere}small{color:#4a5340}
+</style></head><body>
+<h1>고양이 행성 확인</h1>
+<form id="login"><input id="password" type="password" autocomplete="current-password" aria-label="비밀번호" placeholder="비밀번호"><button class="yes">열기</button></form>
+<p id="said" role="status"></p><main id="list"></main>
+<script>
+const $ = id => document.getElementById(id), make = (tag, text, props) => Object.assign(document.createElement(tag), { textContent: text, ...props })
+async function ask(options = {}) {
+  if (/[^\x20-\x7e]/.test($('password').value)) throw new Error('비밀번호가 다릅니다.')   // 헤더에 넣을 수 없는 글자
+  const r = await fetch('/api/planet/admin', { ...options, headers: { authorization: 'Bearer ' + $('password').value } })
+  if (r.status === 401) throw new Error('비밀번호가 다릅니다.')
+  if (r.status === 409) throw new Error('그 사이 글이 바뀌었습니다. 새 글을 확인해 주세요.')
+  if (!r.ok) throw new Error('연결하지 못했습니다.')
+  return r.json()
+}
+// 이용자가 쓴 글이므로 HTML로 넣지 않고 글자로만 넣는다
+function card(cat) {
+  const box = make('article'), row = (label, ...buttons) => { const d = make('div'); d.append(make('b', label), ...buttons); box.append(d) }
+  const button = (text, action, seen, yes) => make('button', text, { className: yes ? 'yes' : '', onclick: () => act(cat.id, action, seen) })
+  if (cat.nick_pending !== null) row('새 별명: ' + cat.nick_pending, button('승인', 'approve-nick', cat.nick_pending, true), button('거절', 'reject-nick'))
+  if (cat.word_pending !== null) row('새 한마디: ' + cat.word_pending, button('승인', 'approve-word', cat.word_pending, true), button('거절', 'reject-word'))
+  if (cat.reports) row(`신고 ${cat.reports}번. ${cat.nick || '별명 없음'}${cat.word ? ' / ' + cat.word : ''}`, button('문제 없음', 'clear-reports'))
+  row([cat.hidden && '숨김', cat.muted && '글 막음'].filter(Boolean).join(', '), cat.hidden ? button('다시 보이기', 'show') : button('고양이 숨기기', 'hide'), cat.muted ? button('글 허용', 'unmute') : button('글 지우고 막기', 'mute'))
+  box.append(make('small', cat.bundle_id + (cat.environment === 'Production' ? '' : ' · ' + cat.environment)))
+  return box
+}
+async function load(note = '') { const cats = await ask(); $('list').replaceChildren(...cats.map(card)); $('said').textContent = note || (cats.length ? '' : '확인할 것이 없습니다.') }
+async function act(id, action, seen) { try { await ask({ method: 'POST', body: JSON.stringify({ id, action, seen }) }); await load() } catch (e) { await load(e.message).catch(() => {}) } }
+$('login').onsubmit = e => { e.preventDefault(); load().catch(e => { $('list').replaceChildren(); $('said').textContent = e.message }) }
+</script></body></html>

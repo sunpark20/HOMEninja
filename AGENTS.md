@@ -16,12 +16,13 @@ Tailwind CSS v4. 헤더와 단일 컬럼 점 목록(앱 → 후원 현황 → �
 ## 불변 규칙
 
 - Server Component를 사용한다. 현재 홈에는 Client Component가 없다.
-- 모든 공개 라우트는 정적이다. 운영 API는 없다.
-- 방문자 정보를 수집하지 않는다. 계정, 서버 전송, localStorage 저장이 없다.
+- 모든 공개 라우트는 정적이다. 운영 API는 고양이 행성의 `/api/planet/*`뿐이다(ADR-023).
+- 방문자 정보를 수집하지 않는다. 계정, 서버 전송, localStorage 저장이 없다. 고양이 행성에
+  고양이를 만든 후원자의 자료만 예외다.
 - 이메일 신고 경로와 `mailto:`를 만들지 않는다. 신고는 레지스트리에서 파생한 GitHub Issue
   Form 링크만 쓴다. 법적 페이지(privacy/support)에 필요한 연락처만 예외다.
 - 새 의존성과 외부 런타임 요청(CDN, Iconify, jsDelivr, 외부 폰트), GSAP, Three.js를 추가하지
-  않는다. 웹폰트 없이 system-ui를 쓴다.
+  않는다(`lib/planet`의 Apple 결제 검증 라이브러리와 저장소는 예외). 웹폰트 없이 system-ui를 쓴다.
 
 ## 화면
 
@@ -33,6 +34,7 @@ UI를 바꾸기 전에 `docs/UI_GUIDE.md`를 읽는다.
 - 흰 배경(`oklch(0.995 0 0)`), 파란 굵은 링크, 최대 폭 640px 단일 컬럼.
   홈 스타일은 `app/globals.css`의 `.h-*`만 쓰고 법적·about 페이지 규칙은 그대로 둔다.
 - 색상은 OKLCH 토큰을 쓰고 순수 `#000`/`#fff`를 쓰지 않는다. 모션은 쓰지 않는다.
+  고양이 행성(`public/planet`)은 별도 디자인이라 이 절의 규칙을 따르지 않는다.
 - 모바일 먼저 설계하고 320px 이상에서 가로 스크롤이 없어야 한다.
 - 금지: `background-clip: text` 그라디언트 텍스트, 1px 초과 좌우 컬러 스트라이프,
   `backdrop-filter` 유리 효과, 네온 글로우, 보라·인디고·시안 클리셰 그라디언트, 흐린 배경

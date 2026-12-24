@@ -13,3 +13,6 @@ sunguk/
 phases/**/phase*-output.json
 phases/**/step*-output.json
 .vercel
+
+# 고양이 행성의 로컬 저장소
+.planet-data/

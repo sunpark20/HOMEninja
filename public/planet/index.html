@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>고양이 행성</title>
+<style>
+:root{--ink:#28301f;--ink2:#4a5340;--surface:#fffef8;--accent:#28647a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#0d1330}
+body{color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-text-size-adjust:100%}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;outline:none}
+canvas.over{cursor:pointer}canvas.drag{cursor:grabbing}canvas:focus-visible{box-shadow:inset 0 0 0 3px #f0a040}
+.card{position:fixed;border-radius:20px;background:var(--surface)}
+#card{left:max(20px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top));width:270px;padding:16px 18px 18px}
+#mine{right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));width:308px;max-height:calc(100% - 40px);overflow:auto;padding:16px 18px 18px;display:grid;gap:14px}
+h1,h2{margin:0;font-size:20px;line-height:1.35;letter-spacing:-.02em}h2{font-size:18px}
+p{margin:0;font-size:14px;color:var(--ink2)}p:empty{display:none}
+#find{display:flex;gap:8px;margin:12px 0 8px}
+input:not([type=radio]){width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #8b937f;border-radius:12px;background:#fff;color:inherit;font:inherit}
+input::placeholder{color:#626b57;opacity:1}
+button{font:inherit;font-weight:600;line-height:1;cursor:pointer}
+.main,.soft{height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--accent);color:#fff;white-space:nowrap}.soft{background:#e2eef1;color:#1f5366}
+.wide{width:100%}#talk{display:flex;align-items:center;justify-content:space-between;gap:8px}#talk p{margin-top:8px}
+.link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:3px}#about{min-height:32px;margin-bottom:-10px}#report{flex:none}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f0a040;outline-offset:2px}
+#view{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));border-radius:22px}
+fieldset{margin:0;padding:0;border:0;min-width:0}legend,.lab{display:block;padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
+#texts{display:grid;gap:14px}#texts label:only-child,#texts label[hidden]+label,#texts label:has(+[hidden]){grid-column:1/-1}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);justify-items:center}.dots label{position:relative;display:grid;place-items:center;width:34px;height:38px;cursor:pointer}
+.dots input,.chip input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(40,48,31,.28)}
+.dots input:checked+i{outline:3px solid var(--accent);outline-offset:2px}.dots input:focus-visible+i,.chip input:focus-visible+span{box-shadow:0 0 0 3px #f0a040}
+.chips{display:flex;gap:6px}.chip{position:relative}.chip{flex:1 1 auto}.chip span{display:block;text-align:center;padding:0 7px;line-height:36px;border-radius:10px;background:#eef0e4;font-size:14px;font-weight:600}.chip input:checked+span{background:var(--accent);color:#fff}
+@media (max-width:759px){
+ #card{left:12px;right:12px;top:max(12px,env(safe-area-inset-top));width:auto;padding:12px 14px}h1{font-size:17px}#card h1,#card #count{display:inline}#count{margin-left:8px}
+ #find{margin:8px 0}.editing #card{display:none}#about{margin:0 0 -8px}
+ #mine{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:70%;gap:9px;padding:14px}
+ #texts{grid-template-columns:1fr 1fr;gap:8px}#mine h2,#grown,#monthly{display:inline;font-size:14px}#mine h2{margin-right:6px}#mine legend,#mine .lab{margin-bottom:3px}.dots label{height:34px}
+ .editing #view{display:none}#view{left:auto;right:12px;transform:none;bottom:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="space" tabindex="0" role="img"></canvas>
+<section id="card" class="card">
+  <h1>고양이 행성</h1> <p id="count"></p>
+  <form id="find" role="search"><input id="name" type="search" autocomplete="off" enterkeyhint="search" aria-label="별명으로 고양이 찾기" placeholder="별명으로 찾기"><button class="soft">찾기</button></form>
+  <button id="go" class="main wide" type="button">내 고양이 바로가기</button>
+  <div id="talk"><p id="said" role="status"></p><button id="report" class="link" type="button" hidden>신고</button></div>
+  <a class="link" id="about" href="/ko/privacy/spamcall070">개인정보·문의</a>
+</section>
+<form id="mine" class="card" hidden aria-label="내 고양이 꾸미기">
+  <div><h2>내 고양이</h2><p id="grown"></p> <p id="monthly"></p></div>
+  <div id="texts"><label id="nickrow"><span class="lab">별명</span><input id="nick" maxlength="10" autocomplete="off"></label>
+  <label id="wordrow"><span class="lab">한마디</span><input id="word" maxlength="20" autocomplete="off"></label></div>
+  <fieldset><legend>털색</legend><div class="dots" id="coats"></div></fieldset>
+  <fieldset><legend>무늬</legend><div class="chips" id="marks"></div></fieldset>
+  <fieldset id="inkrow"><legend>무늬 색</legend><div class="dots" id="inks"></div></fieldset>
+  <p id="saved" role="status">별명과 한마디는 개발자가 확인한 뒤 모두에게 보입니다.</p>
+  <button id="done" class="main wide">다 됐어요</button>
+  <button id="leave" class="link" type="button">내 고양이 지우기</button>
+</form>
+<button id="view" class="main" type="button">한눈에 보기</button>
+<script src="/planet/stage.js"></script>
+</body>
+</html>

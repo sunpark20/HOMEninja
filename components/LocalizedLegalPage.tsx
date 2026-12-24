@@ -109,19 +109,19 @@ function homePrivacy(locale: Locale) {
   return {
     title: pick(locale, "개인정보처리방침", "Privacy Policy"),
     subtitle: pick(locale, "Privacy Policy", "HOMEninja and app privacy details"),
-    effectiveDate: pick(locale, "시행일: 2026년 8월 22일", "Effective date: August 22, 2026"),
+    effectiveDate: pick(locale, "시행일: 2026년 12월 24일", "Effective date: December 24, 2026"),
     sections: locale === "ko" ? [
       { title: "1. 수집하는 개인정보", paragraphs: ["본 서비스는 최소한의 개인정보만을 수집합니다. 수집 항목과 목적은 각 앱의 기능에 따라 아래에 안내합니다."] },
       { title: "2. 이용 목적", paragraphs: ["수집된 정보는 관련 서비스 제공, 보안 및 개선 목적으로만 사용합니다."] },
       { title: "3. 보관과 삭제", paragraphs: ["정보는 명시한 목적에 더 이상 필요하지 않을 때 파기합니다. 법령상 보관이 필요한 경우 해당 기간 동안만 보관합니다."] },
       { title: "4. 문의", paragraphs: [<>개인정보 관련 문의는 <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>으로 연락해 주세요.</>] },
-      { title: "5. 앱별 안내", paragraphs: ["SnapCart는 가격표 촬영과 기기 내 OCR, 상품·가격 분석을 사용합니다. 장바구니와 분석 결과는 기기에 저장됩니다.", <>YT Chita의 자세한 내용은 <a href="https://sunpark20.github.io/YT-Chita/?lang=ko#privacy" rel="noreferrer" target="_blank">제품 정책 페이지</a>에서 확인할 수 있습니다.</>] },
+      { title: "5. 앱별 안내", paragraphs: ["SnapCart(찰칵 장값 계산기): 카메라 접근 권한을 사용하여 매장의 가격표를 촬영합니다.", "가격표를 찍으면 사진을 당사 서버(Cloudflare)를 거쳐 Google Gemini API로 보내 상품명과 가격을 읽습니다. 당사 서버는 사진을 저장하지 않습니다. Google은 부정 사용을 확인하기 위해 요청 내용을 55일 동안 보관합니다.", "하루 사용 횟수를 세기 위해, 앱이 만든 무작위 값과 IP 주소를 해시한 값으로 횟수와 날짜만 당사 서버에 저장하고 약 25시간 뒤 지웁니다.", "음성 입력을 켜면 녹음을 사용자가 넣은 Groq 키로 Groq에 보내 글자로 바꿉니다. 그 글자는 당사 서버를 거쳐 Google Gemini API로 보내 품목을 나눕니다.", "장바구니와 찍은 사진은 기기에 저장됩니다. 사진은 계속 보관하도록 설정하지 않으면 30일 뒤 지워지며, 앱을 지우면 함께 지워집니다.", <>YT Chita의 자세한 내용은 <a href="https://sunpark20.github.io/YT-Chita/?lang=ko#privacy" rel="noreferrer" target="_blank">제품 정책 페이지</a>에서 확인할 수 있습니다.</>] },
     ] : [
       { title: "1. Information we collect", paragraphs: ["This service collects only the minimum information needed for each app. App-specific practices are described below."] },
       { title: "2. How information is used", paragraphs: ["Information is used only to provide, secure, and improve the relevant service."] },
       { title: "3. Retention and deletion", paragraphs: ["Information is deleted when it is no longer reasonably necessary for the stated purpose. Legally required retention lasts only for the required period."] },
       { title: "4. Contact", paragraphs: [<>For privacy inquiries, contact <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>.</>] },
-      { title: "5. App-specific details", paragraphs: ["SnapCart uses camera capture and on-device OCR for retail price tags. Cart items and analysis results stay on the device.", <>For YT Chita, see the <a href="https://sunpark20.github.io/YT-Chita/?lang=en#privacy" rel="noreferrer" target="_blank">product policy page</a>.</>] },
+      { title: "5. App-specific details", paragraphs: ["SnapCart: Camera access is used to photograph retail price tags.", "When you take a photo, it is sent through our server (Cloudflare) to the Google Gemini API to read the product name and price. Our server does not store the photo. Google keeps requests for 55 days to detect abuse.", "To count daily use, our server stores only a count and a date under a hashed form of a random value created by the app and your IP address. These are deleted after about 25 hours.", "If you turn on voice input, the recording is sent to Groq with your own Groq key to be turned into text. That text is sent through our server to the Google Gemini API to identify the items.", "Cart items and photos you took are stored on your device. Photos are deleted after 30 days unless you choose to keep them, and are removed when you delete the app.", <>For YT Chita, see the <a href="https://sunpark20.github.io/YT-Chita/?lang=en#privacy" rel="noreferrer" target="_blank">product policy page</a>.</>] },
     ],
   };
 }

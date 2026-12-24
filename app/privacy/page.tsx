@@ -112,21 +112,21 @@ export default function Privacy() {
                 SnapCart (찰칵 장값 계산기)
               </h3>
               <ul className="list-disc list-inside space-y-1">
-                <li>Camera access is used to photograph retail price tags.</li>
                 <li>
-                  Apple Vision performs OCR on-device. The original price-tag
-                  image is not sent for AI analysis.
+                  Camera access is used to photograph retail price tags.
                 </li>
                 <li>
-                  Recognized text is sent through the app&apos;s configured proxy
-                  to Google Gemini to identify the product and price.
+                  When you take a photo, it is sent through our server (Cloudflare) to the Google Gemini API to read the product name and price. Our server does not store the photo. Google keeps requests for 55 days to detect abuse.
                 </li>
                 <li>
-                  When voice input is used, recorded audio is sent to Groq for
-                  transcription, and the transcript is sent to Google Gemini
-                  for item parsing.
+                  To count daily use, our server stores only a count and a date under a hashed form of a random value created by the app and your IP address. These are deleted after about 25 hours.
                 </li>
-                <li>Cart items and analysis results are stored on-device.</li>
+                <li>
+                  If you turn on voice input, the recording is sent to Groq with your own Groq key to be turned into text. That text is sent through our server to the Google Gemini API to identify the items.
+                </li>
+                <li>
+                  Cart items and photos you took are stored on your device. Photos are deleted after 30 days unless you choose to keep them, and are removed when you delete the app.
+                </li>
               </ul>
             </div>
 
@@ -266,21 +266,21 @@ export default function Privacy() {
                 찰칵 장값 계산기 (SnapCart)
               </h3>
               <ul className="list-disc list-inside space-y-1">
-                <li>카메라 접근 권한을 사용하여 매장의 가격표를 촬영합니다.</li>
                 <li>
-                  Apple Vision이 기기에서 OCR을 처리하며, 원본 가격표 이미지는
-                  AI 분석을 위해 전송하지 않습니다.
+                  카메라 접근 권한을 사용하여 매장의 가격표를 촬영합니다.
                 </li>
                 <li>
-                  인식된 텍스트는 상품명과 가격 판별을 위해 앱에 설정된 프록시를
-                  거쳐 Google Gemini로 전송됩니다.
+                  가격표를 찍으면 사진을 당사 서버(Cloudflare)를 거쳐 Google Gemini API로 보내 상품명과 가격을 읽습니다. 당사 서버는 사진을 저장하지 않습니다. Google은 부정 사용을 확인하기 위해 요청 내용을 55일 동안 보관합니다.
                 </li>
                 <li>
-                  음성 입력을 사용하면 녹음한 오디오가 음성 변환을 위해 Groq로
-                  전송되고, 변환된 텍스트는 품목 분석을 위해 Google Gemini로
-                  전송됩니다.
+                  하루 사용 횟수를 세기 위해, 앱이 만든 무작위 값과 IP 주소를 해시한 값으로 횟수와 날짜만 당사 서버에 저장하고 약 25시간 뒤 지웁니다.
                 </li>
-                <li>장바구니 항목과 분석 결과는 기기에 저장됩니다.</li>
+                <li>
+                  음성 입력을 켜면 녹음을 사용자가 넣은 Groq 키로 Groq에 보내 글자로 바꿉니다. 그 글자는 당사 서버를 거쳐 Google Gemini API로 보내 품목을 나눕니다.
+                </li>
+                <li>
+                  장바구니와 찍은 사진은 기기에 저장됩니다. 사진은 계속 보관하도록 설정하지 않으면 30일 뒤 지워지며, 앱을 지우면 함께 지워집니다.
+                </li>
               </ul>
             </div>
 

@@ -1,8 +1,9 @@
-export type Locale = "ko" | "en";
+export type Locale = "ko" | "en" | "zh-Hans" | "ja" | "pt-BR" | "de";
+
+// 개인정보, 지원, 이용약관 페이지가 있는 언어. 홈만 다른 언어로 번역한다.
+export type LegalLocale = "ko" | "en";
 
 export type HomeDictionary = {
-  locale: Locale;
-  alternateLocale: Locale;
   metadata: {
     title: string;
     description: string;
@@ -10,14 +11,14 @@ export type HomeDictionary = {
   };
   language: {
     label: string;
-    korean: string;
-    english: string;
-    switchTo: string;
+    name: string;
   };
   brand: { name: string; tagline: string };
-  appCopies: Record<string, string>;
   apps: {
     comingSoon: string;
+    languages: string;
+    languageMissing: string;
+    moreLanguages: string;
   };
   support: {
     title: string;
@@ -25,18 +26,12 @@ export type HomeDictionary = {
     empty: string;
     countLine: string;
   };
-  spend: {
-    title: string;
-    balance: string;
-    empty: string;
-  };
   drawer: {
     open: string;
     close: string;
     title: string;
     domestic: string;
     abroad: string;
-    viewLedger: string;
     unavailable: string;
   };
   footer: {

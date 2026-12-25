@@ -20,14 +20,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     icons: { icon: "/favicon.svg" },
     alternates: {
       canonical: `/${rawLocale}`,
-      languages: { ko: "/ko", en: "/en" },
+      languages: Object.fromEntries(locales.map((locale) => [locale, `/${locale}`])),
     },
     openGraph: {
       title: dictionary.metadata.title,
       description: dictionary.metadata.description,
       type: "website",
       locale: dictionary.metadata.openGraphLocale,
-      alternateLocale: rawLocale === "ko" ? ["en_US"] : ["ko_KR"],
+      alternateLocale: locales.filter((locale) => locale !== rawLocale).map((locale) => dictionaries[locale].metadata.openGraphLocale),
     },
     twitter: {
       card: "summary_large_image",

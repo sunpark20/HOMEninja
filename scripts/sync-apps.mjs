@@ -29,6 +29,9 @@ const expectedIDs = new Set([
   "yt-bulk-downloader",
 ]);
 const validPlatforms = new Set(["ios", "android", "macos", "windows", "web"]);
+const validLanguages = new Set(
+  JSON.parse(readFileSync(path.join(repositoryRoot, "data/languages.json"), "utf8")).map((language) => language.code),
+);
 const privateMarkers = ["jangbogo", "restlocktimer", "ytninza", "YT-Chita-source-archive"];
 
 function fail(message) {
@@ -106,6 +109,11 @@ function loadManifest(directory) {
     if (!validPlatforms.has(platform)) fail(`${manifestPath}: unsupported platform ${platform}`);
   }
 
+  const languages = app.languages === undefined ? [] : stringArray(app.languages, `${manifestPath}.app.languages`);
+  for (const language of languages) {
+    if (!validLanguages.has(language)) fail(`${manifestPath}: add ${language} to data/languages.json first`);
+  }
+
   const store = urlMap(manifest.store, `${manifestPath}.store`);
   const release = urlMap(manifest.release, `${manifestPath}.release`);
   const downloads = platforms.flatMap((platform) => {
@@ -130,6 +138,7 @@ function loadManifest(directory) {
     taglineKo: requiredString(app.tagline_ko, `${manifestPath}.app.tagline_ko`),
     taglineEn: requiredString(app.tagline_en, `${manifestPath}.app.tagline_en`),
     platforms,
+    languages,
     minOS: requiredString(app.min_os, `${manifestPath}.app.min_os`),
     version: requiredString(app.version, `${manifestPath}.app.version`),
     status,

@@ -1,5 +1,6 @@
 import type { AppRegistryEntry } from "@/data/apps";
 import { localizedAppName, type HomeDictionary, type Locale } from "@/i18n";
+import LanguageFlags from "./LanguageFlags";
 
 const GROUPS = [
   { title: "Mac", platform: "macos" },
@@ -39,8 +40,11 @@ export default function AppList({ apps, dictionary, locale }: { apps: AppRegistr
                 const url = app.status === "released" ? app.downloads.find((d) => d.url)?.url : null;
                 return (
                   <li key={app.id}>
-                    <strong>{url ? <a href={url} rel="noreferrer" target="_blank">{name}</a> : <span className="h-soon">{name}</span>}</strong>
-                    {!url && <small className="h-soon"> {dictionary.apps.comingSoon}</small>}
+                    <div className="h-app">
+                      <span><strong>{url ? <a href={url} rel="noreferrer" target="_blank">{name}</a> : <span className="h-soon">{name}</span>}</strong>
+                      {!url && <small className="h-soon"> {dictionary.apps.comingSoon}</small>}</span>
+                      {app.languages.length > 0 && <LanguageFlags dictionary={dictionary} locale={locale} supported={app.languages} />}
+                    </div>
                   </li>
                 );
               })}

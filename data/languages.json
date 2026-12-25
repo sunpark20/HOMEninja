@@ -1,0 +1,13 @@
+[
+  { "code": "en", "flag": "🇺🇸" },
+  { "code": "zh-Hans", "flag": "🇨🇳" },
+  { "code": "ja", "flag": "🇯🇵" },
+  { "code": "pt-BR", "flag": "🇧🇷" },
+  { "code": "de", "flag": "🇩🇪" },
+  { "code": "ko", "flag": "🇰🇷" },
+  { "code": "ru", "flag": "🇷🇺" },
+  { "code": "vi", "flag": "🇻🇳" },
+  { "code": "zh-Hant", "flag": "🇹🇼" },
+  { "code": "fr", "flag": "🇫🇷" },
+  { "code": "es", "flag": "🇪🇸" }
+]

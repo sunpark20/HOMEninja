@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { appByID, type AppRegistryEntry } from "@/data/apps";
 import { ytdi } from "@/data/unlisted-apps";
-import { localePath, localizedAppName, type Locale } from "@/i18n";
+import { localePath, localizedAppName, type LegalLocale as Locale } from "@/i18n";
 
 type LegalSection = {
   title: string;
@@ -431,7 +431,6 @@ export const localizedRoutePaths = [
 ] as const;
 
 export function legalMetadata(locale: Locale, routePath: string) {
-  if (routePath === "/") return { title: pick(locale, "닌자거북 - 내가 필요한 앱을 만들어서 씁니다. 공유하고 함께 개선합니다.", "NinjaTurtle - I build the apps I need and use them. Share and improve together."), description: pick(locale, "일상의 불편을 해결하는 작은 앱을 만나보세요.", "Explore small, practical apps.") };
   if (routePath === "/privacy") {
     const page = homePrivacy(locale);
     return { title: page.title, description: pick(locale, "닌자거북의홈 개인정보처리방침", "HOMEninja privacy policy") };

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { apps } from "@/data/apps";
 import { localizedRoutePaths } from "@/components/LocalizedLegalPage";
-import { locales } from "@/i18n";
+import { legalLocales, locales } from "@/i18n";
 
 export const dynamic = "force-static";
 
@@ -29,15 +29,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const path of appOwnedPaths) paths.add(path);
   const lastModified = new Date();
 
-  return locales.flatMap((locale) => [
-    {
+  return [
+    ...locales.map((locale) => ({
       url: `${baseUrl}/${locale}`,
       lastModified,
       changeFrequency: "monthly" as const,
       priority: 1,
-      alternates: { languages: { ko: `${baseUrl}/ko`, en: `${baseUrl}/en` } },
-    },
-    ...[...paths].sort().map((path) => ({
+      alternates: { languages: Object.fromEntries(locales.map((other) => [other, `${baseUrl}/${other}`])) },
+    })),
+    ...legalLocales.flatMap((locale) => [...paths].sort().map((path) => ({
       url: `${baseUrl}/${locale}${path}`,
       lastModified,
       changeFrequency: "yearly" as const,
@@ -48,6 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
           en: `${baseUrl}/en${path}`,
         },
       },
-    })),
-  ]);
+    }))),
+  ];
 }

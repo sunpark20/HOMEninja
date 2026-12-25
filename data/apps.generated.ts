@@ -11,6 +11,10 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "macos"
     ],
+    "languages": [
+      "ko",
+      "en"
+    ],
     "minOS": "macOS 14.0+",
     "version": "1.0.0",
     "status": "released",
@@ -44,6 +48,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "taglineEn": "Browse BIP-39 English words offline",
     "platforms": [
       "ios"
+    ],
+    "languages": [
+      "en"
     ],
     "minOS": "iOS 17.0+",
     "version": "1.0",
@@ -79,6 +86,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "ios"
     ],
+    "languages": [
+      "ko"
+    ],
     "minOS": "iOS 17.0+",
     "version": "1.0.11",
     "status": "released",
@@ -112,6 +122,10 @@ export const generatedApps: AppRegistryEntry[] = [
     "taglineEn": "A Pomodoro timer that locks the screen during breaks",
     "platforms": [
       "macos"
+    ],
+    "languages": [
+      "ko",
+      "en"
     ],
     "minOS": "macOS 15.0+",
     "version": "1.10.4",
@@ -147,6 +161,10 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "ios"
     ],
+    "languages": [
+      "ko",
+      "en"
+    ],
     "minOS": "iOS 16.0+",
     "version": "1.2",
     "status": "released",
@@ -180,6 +198,10 @@ export const generatedApps: AppRegistryEntry[] = [
     "taglineEn": "Write on both sides, then flip a coin to decide",
     "platforms": [
       "ios"
+    ],
+    "languages": [
+      "ko",
+      "en"
     ],
     "minOS": "iOS 18.0+",
     "version": "1.0.1",
@@ -215,6 +237,11 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "ios"
     ],
+    "languages": [
+      "ko",
+      "en",
+      "ja"
+    ],
     "minOS": "iOS 17.0+",
     "version": "1.0.0",
     "status": "released",
@@ -248,6 +275,11 @@ export const generatedApps: AppRegistryEntry[] = [
     "taglineEn": "A frog that reminds you when it is time to drink water",
     "platforms": [
       "ios"
+    ],
+    "languages": [
+      "ko",
+      "en",
+      "ja"
     ],
     "minOS": "iOS 26.0+",
     "version": "1.5",
@@ -283,6 +315,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "macos"
     ],
+    "languages": [
+      "en"
+    ],
     "minOS": "macOS 15.0+, Apple Silicon",
     "version": "1.9.0",
     "status": "released",
@@ -316,6 +351,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "ios",
       "android"
+    ],
+    "languages": [
+      "ko"
     ],
     "minOS": "iOS 17.0+, Android 7.0+",
     "version": "2.0.1",
@@ -357,6 +395,7 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "macos"
     ],
+    "languages": [],
     "minOS": "macOS 13.0+",
     "version": "2.0.0",
     "status": "retired",
@@ -383,6 +422,12 @@ export const generatedApps: AppRegistryEntry[] = [
     "taglineEn": "Scan a price tag and automatically total your cart",
     "platforms": [
       "ios"
+    ],
+    "languages": [
+      "ko",
+      "en",
+      "ja",
+      "es"
     ],
     "minOS": "iOS 18.0+",
     "version": "4.0",
@@ -419,6 +464,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "ios"
     ],
+    "languages": [
+      "ko"
+    ],
     "minOS": "iOS 16.0+",
     "version": "1.5",
     "status": "released",
@@ -451,6 +499,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "taglineEn": "Check today's opening hours and closures for your places",
     "platforms": [
       "ios"
+    ],
+    "languages": [
+      "ko"
     ],
     "minOS": "iOS 17.0+",
     "version": "1.2",
@@ -486,6 +537,9 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "macos",
       "windows"
+    ],
+    "languages": [
+      "en"
     ],
     "minOS": "macOS 10.15+, Windows 10·11 64-bit",
     "version": "1.5.7",

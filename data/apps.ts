@@ -10,6 +10,7 @@ export type AppRegistryEntry = {
   taglineKo: string;
   taglineEn: string;
   platforms: Platform[];
+  languages: string[];
   minOS: string;
   version: string;
   status: AppStatus;

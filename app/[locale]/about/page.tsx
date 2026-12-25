@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale } from "@/i18n";
+import { isLocale, legalLocales } from "@/i18n";
 
 const text = {
   title: "Appcanvas | Small everyday improvements with AI",
@@ -38,6 +38,10 @@ const proofImages = [
     alt: "App Store review dashboard showing 20 total reviews",
   },
 ] as const;
+
+export function generateStaticParams() {
+  return legalLocales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: rawLocale } = await params;

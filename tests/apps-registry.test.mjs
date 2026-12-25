@@ -53,6 +53,17 @@ test("shipping registry is current, complete, and safe for public use", () => {
   }
 });
 
+test("app languages come from the shared language order", () => {
+  const known = new Set(
+    JSON.parse(readFileSync(new URL("../data/languages.json", import.meta.url), "utf8")).map((language) => language.code),
+  );
+
+  for (const app of generatedApps()) {
+    if (app.status !== "retired") assert.ok(app.languages.length > 0, `${app.id} has no languages`);
+    for (const language of app.languages) assert.ok(known.has(language), `${app.id}: ${language}`);
+  }
+});
+
 test("homepage registry references matching GitHub Issue Forms", () => {
   const errorReportApps = JSON.parse(
     readFileSync(new URL("apps.json", errorReportRoot), "utf8"),

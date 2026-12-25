@@ -168,11 +168,14 @@ body:has(.h-header) { margin: 0; background: oklch(0.995 0 0); color: oklch(0.37
 .h-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
 .h-brand { white-space: nowrap; }
 .h-tagline { margin: 0; font-size: 14px; color: oklch(0.45 0 0); }
-.h-header nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 400; }
+.h-header nav { display: flex; flex: none; align-items: center; gap: 28px; white-space: nowrap; font-size: 16px; font-weight: 400; }
 .h-header nav a { display: inline-flex; align-items: center; gap: 6px; padding: 4px; }
-.h-header nav a:last-child { padding-left: 28px; border-left: 1px solid oklch(0.85 0 0); }
-.h-lang { font-size: 14px; letter-spacing: 0.02em; }
-.h-lang b { color: oklch(0.1 0 0); font-weight: 600; }
+.h-langs { position: relative; padding-left: 28px; border-left: 1px solid oklch(0.85 0 0); }
+.h-langs summary { display: inline-flex; align-items: center; gap: 6px; padding: 4px; color: oklch(0.57 0.17 250); font-size: 14px; list-style: none; cursor: pointer; }
+.h-langs summary::-webkit-details-marker { display: none; }
+.h-langs ul { position: absolute; top: 100%; right: 0; z-index: 10; margin: 4px 0 0; padding: 6px 0; border: 1px solid oklch(0.85 0 0); border-radius: 8px; background: oklch(0.995 0 0); list-style: none; }
+.h-header .h-langs li a { display: block; padding: 8px 18px; font-size: 14px; white-space: nowrap; }
+.h-header .h-langs li a[aria-current] { color: oklch(0.1 0 0); font-weight: 600; }
 .h-header a, .h-main a { color: oklch(0.57 0.17 250); text-decoration: none; }
 .h-header a:hover, .h-main a:hover { text-decoration: underline; }
 .h-main { box-sizing: border-box; max-width: 640px; margin: 2rem auto 0; padding: 2rem; font-size: 16px; }
@@ -184,6 +187,14 @@ body:has(.h-header) { margin: 0; background: oklch(0.995 0 0); color: oklch(0.37
 .h-main strong { color: oklch(0.1 0 0); font-weight: 600; }
 .h-main p { margin: 1.6rem 0; line-height: 1.7; }
 .h-main small { font-size: 14px; font-weight: 400; }
+.h-app { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.h-flags { display: flex; flex: none; width: 172px; align-items: flex-start; gap: 4px; }
+.h-flag-row { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.h-flag { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 1.7em; font-size: 16px; line-height: 1; }
+.h-flag-empty::before { content: ""; box-sizing: border-box; width: 18px; height: 13px; border: 1px dashed oklch(0.72 0 0); border-radius: 2px; }
+.h-flag-more { width: 28px; font-size: 14px; }
+.h-flag-more summary { height: 27px; color: oklch(0.5 0 0); line-height: 27px; list-style: none; cursor: pointer; }
+.h-flag-more summary::-webkit-details-marker { display: none; }
 .h-desc, .h-soon { color: oklch(0.5 0 0); }
 .h-desc, small.h-soon { font-weight: 400; }
 /* 우측 후원 서랍 */
@@ -206,4 +217,7 @@ body:has(.h-header) { margin: 0; background: oklch(0.995 0 0); color: oklch(0.37
 @media (prefers-reduced-motion: reduce) { .h-drawer { transition: none; } }
 @media (max-width: 599px) {
   .h-header { flex-direction: column; padding-bottom: 1em; }
+  .h-app { flex-direction: column; gap: 0; }
+  .h-header nav { gap: 14px; }
+  .h-langs { padding-left: 14px; }
 }

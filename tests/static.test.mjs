@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { homeLocaleFor, legalLocaleFor } from "../i18n/country.ts";
 
 const root = new URL("../", import.meta.url);
 
@@ -54,6 +55,33 @@ test("homepage is a simple app list backed by the registry", () => {
   assert.match(list, /comingSoon/);
   assert.doesNotMatch(layout, /mailto:|coastguard2681@gmail\.com/);
   assert.match(layout, /lang=\{locale\}/);
+});
+
+test("homepage shows language flags in fixed slots", () => {
+  const languages = readJson("data/languages.json");
+  const flags = read("components/LanguageFlags.tsx");
+
+  assert.deepEqual(languages.slice(0, 6).map((language) => language.code), ["en", "zh-Hans", "ja", "pt-BR", "de", "ko"]);
+  assert.equal(new Set(languages.map((language) => language.code)).size, languages.length);
+  assert.match(read("components/AppList.tsx"), /<LanguageFlags/);
+  assert.match(flags, /slice\(0, 6\)/);
+  assert.match(flags, /h-flag-empty/);
+  assert.doesNotMatch(flags, /"use client"/);
+});
+
+test("home language follows the country and falls back to English", () => {
+  const expected = { KR: "ko", CN: "zh-Hans", JP: "ja", BR: "pt-BR", DE: "de", US: "en", FR: "en", TW: "en" };
+  for (const [country, locale] of Object.entries(expected)) assert.equal(homeLocaleFor(country), locale, country);
+  assert.equal(homeLocaleFor(null), "en");
+  assert.equal(legalLocaleFor("KR"), "ko");
+  assert.equal(legalLocaleFor("JP"), "en");
+});
+
+test("home is translated only into the fixed flag languages", () => {
+  const fixed = readJson("data/languages.json").slice(0, 6).map((language) => language.code).sort();
+  const locales = [...read("i18n/index.ts").match(/locales: Locale\[\] = \[(.*)\]/)[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]).sort();
+
+  assert.deepEqual(locales, fixed);
 });
 
 test("village features and TMT are removed", () => {

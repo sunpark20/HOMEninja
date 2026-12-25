@@ -251,7 +251,7 @@ function resize() {
   W = innerWidth; H = innerHeight; dpr = Math.min(3, devicePixelRatio || 1) * sharp; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr)
   gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(uniform.v, W, H); gl.uniform1f(uniform.k, dpr)
   // 카드와 '내 고양이' 칸을 뺀 자리의 가운데에 장면을 둔다
-  const box = id => $(id).hidden || getComputedStyle($(id)).display === 'none' ? null : $(id).getBoundingClientRect(), a = box('card'), b = box('mine')
+  const box = id => $(id).hidden || getComputedStyle($(id)).display === 'none' ? null : $(id).getBoundingClientRect(), a = box('card'), b = box('mine') ?? box('bar')
   area = W < 760 ? { x: 0, y: a ? a.bottom : 0, w: W, h: (b ? b.top : H - 64) - (a ? a.bottom : 0) } : { x: a.right, y: 0, w: (b ? b.left : W) - a.right, h: H }
   area.w = Math.max(120, area.w); area.h = Math.max(120, area.h); area.cx = area.x + area.w / 2; area.cy = area.y + area.h / 2
 }
@@ -382,12 +382,20 @@ function told() {
   const n = Math.max(count, real().length); $('count').textContent = n ? `${n.toLocaleString()}마리가 살고 있습니다` : '첫 고양이를 기다리고 있습니다'
   $('said').textContent = !picked || picked === me ? '' : (picked.name || '별명 없는 고양이') + (picked.house ? '. 행성을 지키는 고양이입니다' : '')
   $('report').hidden = !picked || picked === me || picked.house || !(picked.name || picked.word); $('report').textContent = '신고'; $('report').disabled = false
-  $('view').hidden = far; const open = !!me && picked === me, was = !$('mine').hidden
-  document.body.classList.toggle('editing', open); $('mine').hidden = !open; if (open && !was) form(); if (open) grown(); if (open !== was) resize()
+  $('view').hidden = far; if (picked !== me) opened = false
+  const open = !!me && opened, was = !$('mine').hidden, bar = $('bar').hidden
+  document.body.classList.toggle('editing', open); $('mine').hidden = !open; if (open && !was) form(); if (open) grown()
+  document.body.classList.toggle('owner', !!me); document.body.classList.toggle('unsaved', !!me && unsaved); $('bar').hidden = !me || open; $('unsaved').hidden = !unsaved
+  if (open !== was || $('bar').hidden !== bar) resize()
   canvas.setAttribute('aria-label', `고양이 행성. 고양이 ${n}마리.`)
 }
 
-// ── 내 고양이 꾸미기 ──
+// ── 내 고양이 꾸미기 ── 처음에는 펼쳐 두고, 한 번 꾸민 뒤에는 '내 고양이 찾기'만 남긴다.
+let opened = false, unsaved = false
+$('home').onclick = () => flyTo(me)
+$('open').onclick = () => { opened = true; flyTo(me); $('fold').focus() }
+$('fold').onclick = () => { opened = false; told(); $('open').focus() }
+$('more').onclick = () => { const on = document.body.classList.toggle('searching'); $('more').setAttribute('aria-expanded', on); $('more').textContent = on ? '닫기' : '다른 고양이 찾기'; resize(); if (on) $('name').focus() }
 function grown() { $('grown').textContent = `지금까지 ${won(me.total)}, 처음 키의 ${times(me.tall)}배입니다.`; $('wordrow').hidden = !me.monthly || me.muted; $('nickrow').hidden = me.muted; $('monthly').textContent = me.monthly ? '월 후원 중이라 매달 저절로 자랍니다.' : '월 후원 고양이는 매달 자라고, 한마디를 남길 수 있습니다.'; $('inkrow').hidden = !me.mark }
 function form() {
   const dots = (key, list) => list.map(([n, c], i) => `<label title="${n}"><input type="radio" name="${key}" value="${i}" aria-label="${n}"${me[key] === i ? ' checked' : ''}><i style="background:${c}"></i></label>`).join('')
@@ -409,7 +417,7 @@ const WAIT = $('saved').textContent, SORRY = { 401: '시간이 지났습니다. 
 const sorry = e => e.said ?? SORRY[e.status] ?? '연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'
 $('mine').onsubmit = async e => {
   e.preventDefault(); if ($('done').disabled) return; $('done').disabled = true; $('saved').textContent = ''
-  try { const { name: nick, word, coat, mark, ink } = me; Object.assign(me, cute(await ask('me', 'PUT', { nick, word, coat, mark, ink }))); $('saved').textContent = WAIT; flyOut(); if (me.waiting) $('said').textContent = '저장했습니다. 새 별명과 한마디는 확인한 뒤 모두에게 보입니다.' }
+  try { const { name: nick, word, coat, mark, ink } = me; Object.assign(me, cute(await ask('me', 'PUT', { nick, word, coat, mark, ink }))); $('saved').textContent = WAIT; unsaved = false; flyOut(); if (me.waiting) $('said').textContent = '저장했습니다. 새 별명과 한마디는 확인한 뒤 모두에게 보입니다.' }
   catch (e) { $('saved').textContent = sorry(e) }
   $('done').disabled = false
 }
@@ -420,7 +428,7 @@ $('leave').onclick = async () => {
 }
 $('report').onclick = async () => { const { id } = picked; $('report').disabled = true; try { await ask('report', 'POST', { id }); $('report').textContent = '신고했습니다' } catch (e) { $('report').disabled = false; $('said').textContent = sorry(e) } }
 $('mine').oninput = e => {
-  const t = e.target; if (t.type === 'radio') { me[t.name] = +t.value; if (t.name === 'coat' && me.coat === 5 && [0, 1, 4].includes(me.face)) me.face = 2; grown(); resize() }
+  const t = e.target; unsaved = true; if (t.type === 'radio') { me[t.name] = +t.value; if (t.name === 'coat' && me.coat === 5 && [0, 1, 4].includes(me.face)) me.face = 2; grown(); resize() }
   else if (!e.isComposing || t.value) { if (t.id === 'nick') me.name = t.value.trim().slice(0, NAME_MAX); if (t.id === 'word') me.word = t.value.trim().slice(0, WORD_MAX) }
 }
 
@@ -432,7 +440,7 @@ async function begin() {
   count = list.count + (mine && !list.cats.some(c => c.id === mine.id) ? 1 : 0)
   resize(); fill(list.cats.filter(c => c.id !== mine?.id).map(cute), mine && cute(mine)); resize()
   goal.rot = near(-(me ?? cats.reduce((m, c) => c.want > m.want ? c : m)).a); Object.assign(goal, overview(goal.rot)); Object.assign(cam, goal); if (!still) cam.s *= 0.5     // 멀리서 다가오며 시작한다
-  if (me) flyTo(me)
+  if (me) { opened = !me.muted && !me.name && !me.word; flyTo(me) }
   if ($('said').dataset.wait) $('said').textContent = $('said').dataset.wait
   requestAnimationFrame(t => { last = t; tick(t) })
 }

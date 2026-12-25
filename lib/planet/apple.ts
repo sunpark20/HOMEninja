@@ -7,6 +7,7 @@ import {
 } from "@apple/app-store-server-library";
 import type { Validator } from "@apple/app-store-server-library/dist/models/Validator";
 import { APPLE_ROOT_G3 } from "./apple-root.ts";
+import { APPLE_SAMPLE } from "./apple-sample.ts";
 import { findApp, type PlanetApp } from "./apps.ts";
 import type { Donation } from "./donations.ts";
 
@@ -53,12 +54,15 @@ const ES256 = { name: "ECDSA", namedCurve: "P-256", hash: "SHA-256" };
 /** Apple 라이브러리와 같은 시계 오차를 봐준다. */
 const MAX_SKEW = 60_000;
 
+/** 통과한 인증서 사슬. 어느 뿌리 인증서로 확인했는지까지 함께 적는다. */
+const chains = new Map<string, { key: CryptoKey; from: number; to: number }>();
+
 /**
  * 거래마다 같은 인증서가 붙어 오는데, 라이브러리는 폐기 조회를 끄면 매번 사슬을 처음부터 확인한다.
  * 한 번 통과한 사슬을 기억해 그다음부터는 유효 기간과 서명만 확인한다. 사슬 확인은 그대로 라이브러리가 한다.
  */
 class QuickVerifier extends SignedDataVerifier {
-  readonly #chains = new Map<string, { key: CryptoKey; from: number; to: number }>();
+  readonly #roots = this.rootCertificates.map(({ fingerprint256 }) => fingerprint256).join();
 
   protected override async verifyJWT<T>(jws: string, validator: Validator<T>, dateOf: (payload: T) => Date): Promise<T> {
     // 가상 스토어는 서명이 없고, 폐기 조회는 라이브러리가 15분마다 다시 한다.
@@ -70,14 +74,15 @@ class QuickVerifier extends SignedDataVerifier {
     if (!validator.validate(payload)) throw new Error("내용이 다른 증명");
 
     const date = dateOf(payload);
-    const known = this.#chains.get(head);
+    const id = `${this.#roots} ${head}`;
+    const known = chains.get(id);
     const chain = known ?? await this.#open(head, date);
     if (!(date.getTime() >= chain.from - MAX_SKEW && date.getTime() <= chain.to + MAX_SKEW)) throw new Error("기간이 지난 인증서");
     if (!await crypto.subtle.verify(ES256, chain.key, Buffer.from(signature, "base64url"), Buffer.from(`${head}.${body}`))) {
       throw new Error("서명이 다른 증명");
     }
     // 서명까지 맞은 것만 기억해, 아무나 보낸 값으로 기억이 늘어나지 않게 한다.
-    if (!known) this.#chains.set(head, chain);
+    if (!known) chains.set(id, chain);
     return payload;
   }
 
@@ -167,4 +172,10 @@ export function createApple({ allowsLocal, key, roots = [APPLE_ROOT_G3], checksO
       return donations;
     },
   };
+}
+
+/** Apple이 지금 쓰는 인증서를 미리 확인해 둔다. 실패해도 요청이 올 때 처음부터 확인하므로 괜찮다. */
+export async function warmUp() {
+  const apple = createApple({ allowsLocal: false, key: null, checksOnline: false });
+  return apple.ownerFromNotification(APPLE_SAMPLE).then(() => true, () => false);
 }

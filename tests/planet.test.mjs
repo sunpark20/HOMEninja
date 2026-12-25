@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { createApple, InvalidProof } from "../lib/planet/apple.ts";
+import { createApple, InvalidProof, warmUp } from "../lib/planet/apple.ts";
 import { planetApps } from "../lib/planet/apps.ts";
 import { summarize } from "../lib/planet/donations.ts";
 import { handlers } from "../lib/planet/http.ts";
@@ -231,6 +231,10 @@ test("unsigned Xcode proofs are accepted only on a local machine", async () => {
   }
   await assert.rejects(local.ownerFromApp(unsigned(proof("Xcode", { bundleId: "com.other" }))), InvalidProof);
   await assert.rejects(local.ownerFromApp("쓰레기"), InvalidProof);
+});
+
+test("Apple's own certificate is recognized before the first request", async () => {
+  assert.equal(await warmUp(), true);
 });
 
 /** Apple과 같은 모양의 인증서 사슬을 openssl로 만들어 서명한다. */

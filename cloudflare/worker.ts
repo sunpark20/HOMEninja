@@ -1,11 +1,14 @@
 // 이 순서를 바꾸면 안 된다. quiet-random이 Apple 라이브러리보다 먼저 실행돼야 한다.
 import "./quiet-random.ts";
 import { Environment } from "@apple/app-store-server-library";
-import { createApple } from "../lib/planet/apple.ts";
+import { createApple, warmUp } from "../lib/planet/apple.ts";
 import { handlers } from "../lib/planet/http.ts";
 import { createPlanet, type Database } from "../lib/planet/planet.ts";
 
 delete (globalThis.crypto as Partial<Crypto>).getRandomValues;
+
+// 깨어나는 동안의 계산은 요청마다 10ms인 무료 제한에 들지 않는다. 무거운 인증서 확인을 여기서 해 둔다.
+await warmUp();
 
 type Statement = { bind(...values: unknown[]): Statement; all(): Promise<{ results: Record<string, unknown>[] }> };
 

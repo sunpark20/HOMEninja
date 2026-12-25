@@ -16,6 +16,8 @@ export const en: HomeDictionary = {
     languages: "Languages",
     languageMissing: "not supported",
     moreLanguages: "More languages",
+    personal: "Personal use",
+    personalNote: "Not eligible for the App Store, so shared on GitHub.",
   },
   support: {
     title: "Donations",

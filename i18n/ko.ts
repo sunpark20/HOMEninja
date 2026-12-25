@@ -16,6 +16,8 @@ export const ko: HomeDictionary = {
     languages: "지원 언어",
     languageMissing: "없음",
     moreLanguages: "언어 더 보기",
+    personal: "개인용",
+    personalNote: "App Store에 올릴 수 없어 GitHub에서 나눕니다.",
   },
   support: {
     title: "후원 현황",

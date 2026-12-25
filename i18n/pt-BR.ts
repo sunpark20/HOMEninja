@@ -16,6 +16,8 @@ export const ptBR: HomeDictionary = {
     languages: "Idiomas",
     languageMissing: "não disponível",
     moreLanguages: "Mais idiomas",
+    personal: "Uso pessoal",
+    personalNote: "Não podem entrar na App Store, por isso estão no GitHub.",
   },
   support: {
     title: "Doações",

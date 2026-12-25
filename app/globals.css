@@ -187,6 +187,7 @@ body:has(.h-header) { margin: 0; background: oklch(0.995 0 0); color: oklch(0.37
 .h-main strong { color: oklch(0.1 0 0); font-weight: 600; }
 .h-main p { margin: 1.6rem 0; line-height: 1.7; }
 .h-main small { font-size: 14px; font-weight: 400; }
+.h-main .h-note { margin: -8px 0 0; color: oklch(0.5 0 0); font-size: 14px; }
 .h-app { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .h-flags { display: flex; flex: none; width: 172px; align-items: flex-start; gap: 4px; }
 .h-flag-row { display: inline-flex; flex-wrap: wrap; gap: 4px; }

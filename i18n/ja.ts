@@ -16,6 +16,8 @@ export const ja: HomeDictionary = {
     languages: "対応言語",
     languageMissing: "未対応",
     moreLanguages: "ほかの言語を表示",
+    personal: "個人用",
+    personalNote: "App Store に出せないため、GitHub で公開しています。",
   },
   support: {
     title: "支援の状況",

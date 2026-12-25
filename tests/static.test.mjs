@@ -69,6 +69,14 @@ test("homepage shows language flags in fixed slots", () => {
   assert.doesNotMatch(flags, /"use client"/);
 });
 
+test("apps outside the stores are grouped last", () => {
+  const list = read("components/AppList.tsx");
+
+  assert.match(list, /distribution !== "store"/);
+  assert.match(list, /!isPersonal\(app\)/);
+  assert.ok(list.indexOf('id="personal"') > list.indexOf("GROUPS.map"));
+});
+
 test("home language follows the country and falls back to English", () => {
   const expected = { KR: "ko", CN: "zh-Hans", JP: "ja", BR: "pt-BR", DE: "de", US: "en", FR: "en", TW: "en" };
   for (const [country, locale] of Object.entries(expected)) assert.equal(homeLocaleFor(country), locale, country);

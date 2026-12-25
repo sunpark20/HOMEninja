@@ -16,6 +16,8 @@ export const de: HomeDictionary = {
     languages: "Sprachen",
     languageMissing: "nicht verfügbar",
     moreLanguages: "Weitere Sprachen",
+    personal: "Für den Eigenbedarf",
+    personalNote: "Nicht für den App Store geeignet, daher auf GitHub.",
   },
   support: {
     title: "Spenden",

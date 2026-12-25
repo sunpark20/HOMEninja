@@ -19,6 +19,8 @@ export type HomeDictionary = {
     languages: string;
     languageMissing: string;
     moreLanguages: string;
+    personal: string;
+    personalNote: string;
   };
   support: {
     title: string;

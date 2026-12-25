@@ -16,6 +16,8 @@ export const zhHans: HomeDictionary = {
     languages: "支持的语言",
     languageMissing: "不支持",
     moreLanguages: "更多语言",
+    personal: "个人自用",
+    personalNote: "无法上架 App Store，因此在 GitHub 上分享。",
   },
   support: {
     title: "赞助情况",

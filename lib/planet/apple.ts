@@ -1,9 +1,11 @@
+import { X509Certificate } from "node:crypto";
 import {
   AppStoreServerAPIClient,
   Environment,
   GetTransactionHistoryVersion,
   SignedDataVerifier,
 } from "@apple/app-store-server-library";
+import type { Validator } from "@apple/app-store-server-library/dist/models/Validator";
 import { APPLE_ROOT_G3 } from "./apple-root.ts";
 import { findApp, type PlanetApp } from "./apps.ts";
 import type { Donation } from "./donations.ts";
@@ -46,6 +48,53 @@ function peek(jws: string): Record<string, unknown> {
   throw new InvalidProof("읽을 수 없는 증명");
 }
 
+const ES256 = { name: "ECDSA", namedCurve: "P-256", hash: "SHA-256" };
+
+/** Apple 라이브러리와 같은 시계 오차를 봐준다. */
+const MAX_SKEW = 60_000;
+
+/**
+ * 거래마다 같은 인증서가 붙어 오는데, 라이브러리는 폐기 조회를 끄면 매번 사슬을 처음부터 확인한다.
+ * 한 번 통과한 사슬을 기억해 그다음부터는 유효 기간과 서명만 확인한다. 사슬 확인은 그대로 라이브러리가 한다.
+ */
+class QuickVerifier extends SignedDataVerifier {
+  readonly #chains = new Map<string, { key: CryptoKey; from: number; to: number }>();
+
+  protected override async verifyJWT<T>(jws: string, validator: Validator<T>, dateOf: (payload: T) => Date): Promise<T> {
+    // 가상 스토어는 서명이 없고, 폐기 조회는 라이브러리가 15분마다 다시 한다.
+    if (this.environment === Environment.XCODE || this.enableOnlineChecks) return super.verifyJWT(jws, validator, dateOf);
+
+    const [head, body, signature, ...rest] = jws.split(".");
+    if (!signature || rest.length) throw new Error("모양이 다른 증명");
+    const payload: unknown = JSON.parse(Buffer.from(body, "base64url").toString("utf8"));
+    if (!validator.validate(payload)) throw new Error("내용이 다른 증명");
+
+    const date = dateOf(payload);
+    const known = this.#chains.get(head);
+    const chain = known ?? await this.#open(head, date);
+    if (!(date.getTime() >= chain.from - MAX_SKEW && date.getTime() <= chain.to + MAX_SKEW)) throw new Error("기간이 지난 인증서");
+    if (!await crypto.subtle.verify(ES256, chain.key, Buffer.from(signature, "base64url"), Buffer.from(`${head}.${body}`))) {
+      throw new Error("서명이 다른 증명");
+    }
+    // 서명까지 맞은 것만 기억해, 아무나 보낸 값으로 기억이 늘어나지 않게 한다.
+    if (!known) this.#chains.set(head, chain);
+    return payload;
+  }
+
+  async #open(head: string, date: Date) {
+    const { alg, x5c } = JSON.parse(Buffer.from(head, "base64url").toString("utf8"));
+    if (alg !== "ES256" || !Array.isArray(x5c) || x5c.length !== 3) throw new Error("머리말이 다른 증명");
+    const [leaf, intermediate] = x5c.slice(0, 2).map((der) => new X509Certificate(Buffer.from(der, "base64")));
+    const key = await this.verifyCertificateChain(this.rootCertificates, leaf, intermediate, date);
+    const certificates = [leaf, intermediate];
+    return {
+      key: await crypto.subtle.importKey("spki", key.export({ type: "spki", format: "der" }), ES256, false, ["verify"]),
+      from: Math.max(...certificates.map(({ validFrom }) => Date.parse(validFrom))),
+      to: Math.min(...certificates.map(({ validTo }) => Date.parse(validTo))),
+    };
+  }
+}
+
 export function createApple({ allowsLocal, key, roots = [APPLE_ROOT_G3], checksOnline = true }: Options): Apple {
   const verifiers = new Map<string, SignedDataVerifier>();
 
@@ -59,7 +108,7 @@ export function createApple({ allowsLocal, key, roots = [APPLE_ROOT_G3], checksO
     const id = `${known} ${app.bundleId}`;
     let verifier = verifiers.get(id);
     if (!verifier) {
-      verifier = new SignedDataVerifier(roots, checksOnline, known, app.bundleId, app.appAppleId);
+      verifier = new QuickVerifier(roots, checksOnline, known, app.bundleId, app.appAppleId);
       verifiers.set(id, verifier);
     }
     return { app, environment: known, verifier };
@@ -112,7 +161,10 @@ export function createApple({ allowsLocal, key, roots = [APPLE_ROOT_G3], checksO
         if (!page.hasMore || !page.revision) break;
         revision = page.revision;
       }
-      return Promise.all(signed.map((jws) => transaction(jws, verifier)));
+      // 하나씩 확인해야 앞에서 기억한 인증서를 다음 거래가 쓴다.
+      const donations: Donation[] = [];
+      for (const jws of signed) donations.push(await transaction(jws, verifier));
+      return donations;
     },
   };
 }

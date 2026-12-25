@@ -254,8 +254,8 @@ function makeSigner() {
   const x5c = ["leaf", "mid", "root"].map((name) => der(name).toString("base64"));
   return {
     root: der("root"),
-    sign(payload) {
-      const body = `${b64({ alg: "ES256", x5c })}.${b64(payload)}`;
+    sign(payload, head = {}) {
+      const body = `${b64({ alg: "ES256", x5c, ...head })}.${b64(payload)}`;
       return `${body}.${sign("sha256", Buffer.from(body), { key, dsaEncoding: "ieee-p1363" }).toString("base64url")}`;
     },
   };
@@ -272,6 +272,14 @@ test("signed proofs and notifications pass, tampered or foreign ones do not", as
     trusted.ownerFromApp(`${head}.${b64(proof("Production", { appTransactionId: "남의 번호" }))}.${signature}`), InvalidProof);
   await assert.rejects(trusted.ownerFromApp(signer.sign(proof("Production", { appAppleId: 1 }))), InvalidProof);
   await assert.rejects(trusted.ownerFromApp(signer.sign(proof("Production", { appTransactionId: undefined }))), InvalidProof);
+  // 앞에서 확인해 기억한 인증서라도 유효 기간과 모양은 매번 본다.
+  const days = 24 * 60 * 60 * 1000;
+  for (const receiptCreationDate of [Date.now() - 2 * days, Date.now() + 4 * days]) {
+    await assert.rejects(trusted.ownerFromApp(signer.sign(proof("Production", { receiptCreationDate }))), InvalidProof);
+  }
+  await assert.rejects(trusted.ownerFromApp(`${good}.x`), InvalidProof);
+  await assert.rejects(trusted.ownerFromApp(makeSigner().sign(proof("Production"))), InvalidProof);
+  await assert.rejects(trusted.ownerFromApp(signer.sign(proof("Production"), { alg: "none" })), InvalidProof);
   // 진짜 Apple 인증서만 믿는 기본 설정에서는 우리가 만든 사슬이 거절된다.
   await assert.rejects(
     createApple({ allowsLocal: false, key: null, checksOnline: false }).ownerFromApp(good), InvalidProof);

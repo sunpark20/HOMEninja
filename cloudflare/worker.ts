@@ -37,8 +37,11 @@ function open(env: Env) {
   });
 }
 
+// 확인한 인증서를 다음 요청에서도 쓰도록 한 번만 만든다.
+let opened: ReturnType<typeof open> | undefined;
+
 function route(request: Request, env: Env): Promise<Response> | null {
-  const planet = async () => open(env);
+  const planet = async () => (opened ??= open(env));
   const password = env.PLANET_ADMIN_PASSWORD ?? (env.LOCAL ? "local-only-password-1234" : "");
   switch (`${request.method} ${new URL(request.url).pathname}`) {
     case "GET /api/planet/cats": return handlers.list(planet);

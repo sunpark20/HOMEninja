@@ -30,7 +30,7 @@ calebporzio.com/projects 구성을 따른 텍스트 목록 홈이다.
 
 ## 상태
 
-- released: 이름이 첫 다운로드 링크
+- released: 이름이 첫 다운로드 링크. 개인용은 GitHub 저장소 첫 화면(README 맨 위에 다운로드 링크가 있다)
 - unreleased: 링크 없이 회색 이름 + `예정`
 - retired: 목록에서 제외
 - 후원·사용 데이터가 비어 있으면 빈 상태 한 줄. 후원 URL이 `null`이면 안내 문구.

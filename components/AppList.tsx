@@ -37,15 +37,17 @@ function keepPairsTogether(items: ListedApp[]) {
 export default function AppList({ apps, dictionary, locale }: { apps: AppRegistryEntry[]; dictionary: HomeDictionary; locale: Locale }) {
   const personal = linkedFirst([...apps.filter(isPersonal), ytdi]);
 
-  const row = (app: ListedApp, showPlatforms = false) => {
+  const row = (app: ListedApp, outsideStore = false) => {
     const name = localizedAppName(app, locale);
-    const url = app.status === "released" ? app.downloads.find((d) => d.url)?.url : null;
+    const download = app.status === "released" ? app.downloads.find((d) => d.url)?.url : null;
+    // 스토어 밖 앱은 설명과 다운로드 링크가 함께 있는 GitHub 저장소 첫 화면으로 보낸다.
+    const url = outsideStore ? download?.replace(/\/releases(\/.*)?$/, "") : download;
     const devices = app.platforms.map((platform) => PLATFORM_NAMES[platform]).filter(Boolean).join(", ");
     return (
       <li key={app.id}>
         <div className="h-app">
           <span><strong>{url ? <a href={url} rel="noreferrer" target="_blank">{name}</a> : <span className="h-soon">{name}</span>}</strong>
-          {showPlatforms && <small className="h-soon"> {devices}</small>}
+          {outsideStore && <small className="h-soon"> {devices}</small>}
           {!url && <small className="h-soon"> {dictionary.apps.comingSoon}</small>}</span>
           {app.languages.length > 0 && <LanguageFlags dictionary={dictionary} locale={locale} supported={app.languages} />}
         </div>

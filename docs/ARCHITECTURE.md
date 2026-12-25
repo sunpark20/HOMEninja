@@ -25,7 +25,7 @@ i18n/                               # ko/en 사전 (HomeDictionary)
 0.shipping/*/shipping.yml → scripts/sync-apps.mjs → data/apps.generated.ts
                                                         └─ data/apps.ts → Home → AppList
 data/support.ts → SupportSection / SpendSection
-asc-reviews(맥) /public/reviews.json → data/get-reviews.ts → Home → Reviews
+asc-reviews(Cloudflare) /public/reviews.json → data/get-reviews.ts → Home → Reviews
 ```
 
 공개 정보는 정적 HTML로 포함된다. 홈은 10분마다 다시 만들고, 리뷰를 받지 못하면 마지막 페이지를 계속 준다.

@@ -7,7 +7,11 @@ import snapshot from "./reviews.snapshot.json";
  */
 export async function getReviews(): Promise<Review[]> {
   try {
-    const response = await fetch(REVIEWS_URL, { next: { revalidate: 600 }, signal: AbortSignal.timeout(8000) });
+    const response = await fetch(REVIEWS_URL, {
+      headers: { "User-Agent": "homeninja/1.0 (+https://ninjaturtle.win)" },
+      next: { revalidate: 600 },
+      signal: AbortSignal.timeout(8000),
+    });
     if (!response.ok) throw new Error(`Reviews ${response.status}`);
     const { reviews } = await response.json();
     if (!Array.isArray(reviews)) throw new Error("Reviews are not a list");

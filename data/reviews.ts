@@ -1,6 +1,7 @@
-// 리뷰를 모으고 답글을 다는 도구(asc-reviews)의 주소. 개발자의 맥에서 돌아 꺼져 있을 수 있다.
+// 리뷰를 모으고 답글을 다는 도구(asc-reviews, Cloudflare Worker)의 주소. 로그인과 답글 칸은 여기에만 있다.
 export const REVIEWS_ORIGIN = "https://reviews.ninjaturtle.win";
-export const REVIEWS_URL = `${REVIEWS_ORIGIN}/public/reviews.json`;
+// 같은 도구의 공개 사본. ninjaturtle.win의 봇 차단이 홈 서버를 막은 적이 있어 그 도메인을 거치지 않는다.
+export const REVIEWS_URL = "https://asc-reviews.sun-park20-10c.workers.dev/public/reviews.json";
 
 export type Review = {
   key: string;

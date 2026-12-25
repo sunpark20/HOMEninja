@@ -12,7 +12,7 @@ Tailwind CSS v4. 헤더와 단일 컬럼 점 목록(앱 → 후원 현황 → �
 - 다운로드 링크를 임의로 복제하지 않는다.
 - 후원·사용 내역은 `data/support.ts`가 유일한 원천이다. 실제 내역이 없으면 빈 배열로 두고
   빈 상태 문구만 보여준다. 가짜 금액·이름을 넣지 않는다.
-- App Store 리뷰는 `asc-reviews`(개발자의 맥)의 공개 주소에서만 온다(`data/get-reviews.ts`, ADR-025). 작성자 별명은 받지도
+- App Store 리뷰는 `asc-reviews`(Cloudflare Worker)의 공개 주소에서만 온다(`data/get-reviews.ts`, ADR-025). 작성자 별명은 받지도
   보여주지도 않는다. 배포할 때 쓸 사본은 `node scripts/sync-reviews.mjs`로 받는다.
 
 ## 불변 규칙

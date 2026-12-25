@@ -23,11 +23,11 @@ const CREAM = [0.973, 0.851, 0.671]                              // 그림 속 �
 const tints = COATS.map(([, c]) => [1, 3, 5].map((i, n) => parseInt(c.slice(i, i + 2), 16) / 255 / CREAM[n]).concat(1)), inks = INKS.map(([, c]) => parseInt(c.slice(1), 16))
 
 // 후원자가 없을 때 행성을 지키는 고양이. 후원자로 세지 않는다.
-const HOUSE = [['개발자네 치즈', 2, 1, 1], ['개발자네 까망', 5, 0, 0], ['개발자네 얼룩이', 1, 2, 2]].map(([name, coat, mark, ink], i) => ({ id: 'house' + i, name, tall: tall(1000 * (i + 1)), word: '', coat, mark, ink, house: true }))
+const HOUSE = [['개발자네 치즈', 2, 1, 1], ['개발자네 까망', 5, 0, 0], ['개발자네 얼룩이', 1, 2, 2]].map(([name, coat, mark, ink], i) => ({ id: 'house' + i, name: say(name), tall: tall(1000 * (i + 1)), word: '', coat, mark, ink, house: true }))
 
 // ── GPU ──
 const canvas = $('space'), gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' })
-if (!gl) { $('said').textContent = '이 브라우저에서는 고양이를 그릴 수 없습니다.'; throw new Error('WebGL2 없음') }
+if (!gl) { $('said').textContent = say('이 브라우저에서는 고양이를 그릴 수 없습니다.'); throw new Error('WebGL2 없음') }
 const VS = `#version 300 es
 in vec2 q,a,b,r; in vec4 u,c; in vec2 m; uniform vec2 v; out vec2 uv,l; out vec4 col,col2; flat out vec2 mode,size;
 void main(){ vec2 p=q*b; l=p; size=b; mode=m; col=c; col2=u; uv=mix(u.xy,u.zw,q+.5);
@@ -280,7 +280,7 @@ function zoom(px, py, by) {
 
 // ── 말풍선 ── 멀리서는 이름을, 월 후원 고양이는 한마디까지 보여 준다.
 function bubbleBox(c) {
-  const p = at(c), t = label(c.name || '별명 없는 고양이'), s = c.word ? label(c.word) : null; if (!t || (c.word && !s)) return null
+  const p = at(c), t = label(c.name || say('별명 없는 고양이')), s = c.word ? label(c.word) : null; if (!t || (c.word && !s)) return null
   const w = Math.max(t.em * (s ? 12 : 14), s ? s.em * 15 : 0) + 24, h = s ? 46 : 28, top = p.px * (c.roams ? 0.8 : 0.96), tx = p.x + Math.sin(p.t) * top, ty = p.y - Math.cos(p.t) * top
   return { t, s, w, h, tx, ty, x: clamp(tx - w / 2, 8, W - w - 8), y: Math.max(8, ty - h - 9), px: p.px }
 }
@@ -366,18 +366,18 @@ canvas.onkeydown = e => {
 const real = () => cats.filter(c => !c.house)
 let count = 0                                                     // 행성에 사는 모든 고양이. 다 그리지 못할 만큼 많을 수 있다
 $('view').onclick = flyOut
-$('go').onclick = () => { if (me) flyTo(me); else $('said').textContent = '앱의 개발자 후원 화면에서 들어오면 내 고양이를 만날 수 있습니다.' }
-const won = n => n.toLocaleString() + '원', times = n => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString()
+$('go').onclick = () => { if (me) flyTo(me); else $('said').textContent = say('앱의 개발자 후원 화면에서 들어오면 내 고양이를 만날 수 있습니다.') }
+const won = n => say('{0}원', n.toLocaleString()), times = n => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString()
 function told() {
-  const n = Math.max(count, real().length); $('count').textContent = n ? `${n.toLocaleString()}마리가 살고 있습니다` : '첫 고양이를 기다리고 있습니다'
-  $('said').textContent = !picked || picked === me ? '' : (picked.name || '별명 없는 고양이') + (picked.house ? '. 행성을 지키는 고양이입니다' : '')
-  $('report').hidden = !picked || picked === me || picked.house || !(picked.name || picked.word); $('report').textContent = '신고'; $('report').disabled = false
+  const n = Math.max(count, real().length); $('count').textContent = n ? say('{0}마리가 살고 있습니다', n.toLocaleString()) : say('첫 고양이를 기다리고 있습니다')
+  $('said').textContent = !picked || picked === me ? '' : picked.house ? say('{0}. 행성을 지키는 고양이입니다', picked.name) : picked.name || say('별명 없는 고양이')
+  $('report').hidden = !picked || picked === me || picked.house || !(picked.name || picked.word); $('report').textContent = say('신고'); $('report').disabled = false
   $('view').hidden = far; if (picked !== me) opened = false
   const open = !!me && opened, was = !$('mine').hidden, bar = $('bar').hidden
   document.body.classList.toggle('editing', open); $('mine').hidden = !open; if (open && !was) form(); if (open) grown()
   document.body.classList.toggle('owner', !!me); document.body.classList.toggle('unsaved', !!me && unsaved); $('bar').hidden = !me || open; $('unsaved').hidden = !unsaved
   if (open !== was || $('bar').hidden !== bar) resize()
-  canvas.setAttribute('aria-label', `고양이 행성. 고양이 ${n}마리.`)
+  canvas.setAttribute('aria-label', say('고양이 행성. 고양이 {0}마리.', n))
 }
 
 // ── 내 고양이 꾸미기 ── 처음에는 펼쳐 두고, 한 번 꾸민 뒤에는 '내 고양이 찾기'만 남긴다.
@@ -385,15 +385,15 @@ let opened = false, unsaved = false
 $('home').onclick = () => flyTo(me)
 $('open').onclick = () => { opened = true; flyTo(me); $('fold').focus() }
 $('fold').onclick = () => { opened = false; told(); $('open').focus() }
-function grown() { $('grown').textContent = `지금까지 ${won(me.total)}, 처음 키의 ${times(me.tall)}배입니다.`; $('wordrow').hidden = !me.monthly || me.muted; $('nickrow').hidden = me.muted; $('monthly').textContent = me.monthly ? '월 후원 중이라 매달 저절로 자랍니다.' : '월 후원 고양이는 매달 자라고, 한마디를 남길 수 있습니다.'; $('inkrow').hidden = !me.mark }
+function grown() { $('grown').textContent = say('지금까지 {0}, 처음 키의 {1}배입니다.', won(me.total), times(me.tall)); $('wordrow').hidden = !me.monthly || me.muted; $('nickrow').hidden = me.muted; $('monthly').textContent = say(me.monthly ? '월 후원 중이라 매달 저절로 자랍니다.' : '월 후원 고양이는 매달 자라고, 한마디를 남길 수 있습니다.'); $('inkrow').hidden = !me.mark }
 function form() {
-  const dots = (key, list) => list.map(([n, c], i) => `<label title="${n}"><input type="radio" name="${key}" value="${i}" aria-label="${n}"${me[key] === i ? ' checked' : ''}><i style="background:${c}"></i></label>`).join('')
+  const dots = (key, list) => list.map(([n, c], i) => `<label title="${say(n)}"><input type="radio" name="${key}" value="${i}" aria-label="${say(n)}"${me[key] === i ? ' checked' : ''}><i style="background:${c}"></i></label>`).join('')
   $('coats').innerHTML = dots('coat', COATS); $('inks').innerHTML = dots('ink', INKS)
-  $('marks').innerHTML = MARKS.map((n, i) => `<label class="chip"><input type="radio" name="mark" value="${i}"${me.mark === i ? ' checked' : ''}><span>${n}</span></label>`).join('')
-  $('leave').dataset.sure = ''; $('leave').textContent = '내 고양이 지우기'; $('saved').textContent = WAIT; $('nick').value = me.name; $('word').value = me.word
+  $('marks').innerHTML = MARKS.map((n, i) => `<label class="chip"><input type="radio" name="mark" value="${i}"${me.mark === i ? ' checked' : ''}><span>${say(n)}</span></label>`).join('')
+  $('leave').dataset.sure = ''; $('leave').textContent = say('내 고양이 지우기'); $('saved').textContent = WAIT; $('nick').value = me.name; $('word').value = me.word
 }
 // 앱이 준 열쇠. 30분이 지나면 앱에서 다시 들어와야 한다. 주소에 남지 않게 바로 지우고, 새로 고침을 위해 이 탭에만 둔다.
-const fromApp = new URLSearchParams(location.hash.slice(1)).get('key'); if (fromApp) { sessionStorage.setItem('key', fromApp); history.replaceState(null, '', location.pathname) }
+const fromApp = new URLSearchParams(location.hash.slice(1)).get('key'); if (fromApp) { sessionStorage.setItem('key', fromApp); history.replaceState(null, '', location.pathname + location.search) }
 let key = sessionStorage.getItem('key')
 async function ask(path, method = 'GET', body) {
   const r = await fetch('/api/planet/' + path, { method, headers: { ...(key && { authorization: 'Bearer ' + key }), ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body) })
@@ -402,20 +402,20 @@ async function ask(path, method = 'GET', body) {
   return r.json()
 }
 const cute = c => ({ ...c, name: c.nick, tall: c.total ? tall(c.total) : c.tall })
-const WAIT = $('saved').textContent, SORRY = { 401: '시간이 지났습니다. 앱에서 다시 들어와 주세요.' }
-const sorry = e => e.said ?? SORRY[e.status] ?? '연결하지 못했습니다. 잠시 뒤 다시 해 주세요.'
+const WAIT = $('saved').textContent, SORRY = { 401: say('시간이 지났습니다. 앱에서 다시 들어와 주세요.') }
+const sorry = e => (e.said && say(e.said)) ?? SORRY[e.status] ?? say('연결하지 못했습니다. 잠시 뒤 다시 해 주세요.')
 $('mine').onsubmit = async e => {
   e.preventDefault(); if ($('done').disabled) return; $('done').disabled = true; $('saved').textContent = ''
-  try { const { name: nick, word, coat, mark, ink } = me; Object.assign(me, cute(await ask('me', 'PUT', { nick, word, coat, mark, ink }))); $('saved').textContent = WAIT; unsaved = false; flyOut(); if (me.waiting) $('said').textContent = '저장했습니다. 새 별명과 한마디는 확인한 뒤 모두에게 보입니다.' }
+  try { const { name: nick, word, coat, mark, ink } = me; Object.assign(me, cute(await ask('me', 'PUT', { nick, word, coat, mark, ink }))); $('saved').textContent = WAIT; unsaved = false; flyOut(); if (me.waiting) $('said').textContent = say('저장했습니다. 새 별명과 한마디는 확인한 뒤 모두에게 보입니다.') }
   catch (e) { $('saved').textContent = sorry(e) }
   $('done').disabled = false
 }
 // 지우기는 두 번 눌러야 한다
 $('leave').onclick = async () => {
-  if (!$('leave').dataset.sure) { $('leave').dataset.sure = 1; $('leave').textContent = '정말 지울까요? 별명과 모습이 모두 사라집니다'; return }
-  try { await ask('me', 'DELETE'); cats = cats.filter(c => c !== me); me = null; key = null; sessionStorage.removeItem('key'); count--; if (!cats.length) fill([]); arrange(false); flyOut(); $('said').textContent = '내 고양이를 지웠습니다.' } catch (e) { $('saved').textContent = sorry(e) }
+  if (!$('leave').dataset.sure) { $('leave').dataset.sure = 1; $('leave').textContent = say('정말 지울까요? 별명과 모습이 모두 사라집니다'); return }
+  try { await ask('me', 'DELETE'); cats = cats.filter(c => c !== me); me = null; key = null; sessionStorage.removeItem('key'); count--; if (!cats.length) fill([]); arrange(false); flyOut(); $('said').textContent = say('내 고양이를 지웠습니다.') } catch (e) { $('saved').textContent = sorry(e) }
 }
-$('report').onclick = async () => { const { id } = picked; $('report').disabled = true; try { await ask('report', 'POST', { id }); $('report').textContent = '신고했습니다' } catch (e) { $('report').disabled = false; $('said').textContent = sorry(e) } }
+$('report').onclick = async () => { const { id } = picked; $('report').disabled = true; try { await ask('report', 'POST', { id }); $('report').textContent = say('신고했습니다') } catch (e) { $('report').disabled = false; $('said').textContent = sorry(e) } }
 $('mine').oninput = e => {
   const t = e.target; unsaved = true; if (t.type === 'radio') { me[t.name] = +t.value; if (t.name === 'coat' && me.coat === 5 && [0, 1, 4].includes(me.face)) me.face = 2; grown(); resize() }
   else if (!e.isComposing || t.value) { if (t.id === 'nick') me.name = t.value.trim().slice(0, NAME_MAX); if (t.id === 'word') me.word = t.value.trim().slice(0, WORD_MAX) }
@@ -433,4 +433,4 @@ async function begin() {
   if ($('said').dataset.wait) $('said').textContent = $('said').dataset.wait
   requestAnimationFrame(t => { last = t; tick(t) })
 }
-begin().catch(e => { $('said').textContent = '고양이를 불러오지 못했습니다. 새로 고쳐 주세요.'; throw e })
+begin().catch(e => { $('said').textContent = say('고양이를 불러오지 못했습니다. 새로 고쳐 주세요.'); throw e })

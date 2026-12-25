@@ -136,12 +136,32 @@ function appPrivacy(locale: Locale, id: string) {
         { title: "전화번호와 iCloud 동기화", paragraphs: ["전화번호 패턴은 기기의 iOS App Group에 저장됩니다. iCloud 동기화를 켜면 선택한 국가와 모든 국가에 저장한 번호 패턴이 사용자의 비공개 CloudKit 데이터베이스에 저장되어 같은 Apple 계정의 기기 간 동기화됩니다. 이 데이터베이스는 사용자만 접근할 수 있고 개발자는 내용을 볼 수 없습니다. 동기화를 꺼도 기기 데이터는 유지됩니다. 앱을 삭제해도 iCloud 사본은 남을 수 있습니다. 동기화를 켠 상태에서 앱 안의 저장된 패턴을 삭제하면 다른 기기에도 삭제가 반영됩니다. 동기화 과정에서 삭제를 전달하기 위한 표식은 남을 수 있습니다."] },
         { title: "연락처 접근", paragraphs: ["콜닌자는 연락처에 접근하지 않습니다. 다만 연락처 번호라도 사용자가 켠 차단 범위에 포함되면 차단될 수 있으니 패턴을 확인해 주세요."] },
         { title: "문제 신고", paragraphs: [<>신고를 선택하면 앱·빌드·기기·OS 및 진단 정보가 포함된 <a href={app.reporting.url} rel="noreferrer" target="_blank">{labels.ko.report}</a> 초안이 열립니다. 내용을 검토하고 제출하는 것은 사용자 선택입니다. 제출한 이슈는 GitHub에서 프로젝트 관리자가 확인할 수 있습니다.</>] },
-        { title: "문의", paragraphs: [<>개인정보 관련 문의는 <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>으로 연락해 주세요.</>] },
+        { title: "개발자 후원", paragraphs: ["앱에서 개발자를 후원할 수 있는 버전에서는 결제를 Apple이 처리합니다. 개발자는 구매자의 이름이나 결제 수단 정보를 받지 않습니다.", "후원자 특전을 열기 위한 후원 기록은 기기에서만 확인합니다. 아래의 고양이 행성에 내 고양이를 만들 때만 서버로 보냅니다."] },
+        { title: "고양이 행성", paragraphs: [
+          "고양이 행성은 선택 기능입니다. 후원자가 앱에서 내 고양이 만들기에 동의한 경우에만 Apple이 서명한 앱 구매 증명을 서버로 보냅니다. 구경만 할 때는 보내지 않습니다.",
+          "저장하는 정보: Apple이 앱과 계정마다 만든 번호, 누적 후원 금액과 월 후원 만료일, 직접 쓴 별명과 한마디, 고른 털색과 무늬, 신고 횟수. 이름, 이메일, 전화번호, 통화 내용은 받지 않습니다. 후원 금액은 Apple에 거래 기록을 물어 계산하며, 갱신이나 환불이 있을 때 Apple의 알림을 받아 다시 계산합니다.",
+          "이용 목적: 내 고양이를 다시 찾고, 고양이의 크기를 정하고, 별명과 한마디를 보여 주는 데만 씁니다. 광고나 추적에 쓰지 않습니다.",
+          "공개되는 정보: 고양이의 크기와 모습, 개발자가 확인한 별명과 한마디. 고양이 크기로 후원 금액을 짐작할 수 있습니다. 별명과 한마디에는 실명이나 연락처를 쓰지 마세요.",
+          "보관과 삭제: 고양이를 지울 때까지 Cloudflare의 서버에 보관합니다. 고양이 행성의 '내 고양이 지우기'를 누르면 저장한 정보를 바로 지웁니다. 앱을 이미 지웠다면 아래 연락처로 알려 주세요.",
+          "부적절한 별명이나 한마디는 행성에서 고양이를 고른 뒤 '신고'를 누르거나 아래 연락처로 알려 주세요. 확인한 뒤 글을 지우거나 고양이를 숨기고, 되풀이하면 글을 쓰지 못하게 합니다.",
+        ] },
+        { title: "기능 제안 메일", paragraphs: ["후원자가 기능 제안을 선택하면 사용자의 메일 앱이 열립니다. 사용자가 메일을 보낸 경우에만 이메일 주소, 작성한 내용, 앱 버전, iOS 버전이 개발자에게 전달됩니다.", "받은 내용은 제안을 검토하고 답하는 데만 사용합니다. 삭제를 원하면 아래 연락처로 알려 주세요."] },
+        { title: "문의", paragraphs: [<>개인정보, 고양이 행성 문의는 <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>으로 연락해 주세요.</>] },
       ] : [
         { title: "Information not collected", paragraphs: ["CallNinja does not collect call contents, contacts, or call history. Blocking runs on the device."] },
         { title: "Phone numbers and iCloud Sync", paragraphs: ["Phone-number patterns are stored in the iOS App Group on your device. If you enable iCloud Sync, your selected country and saved patterns for every country are stored in your private CloudKit database and synced across devices using the same Apple Account. Only you can access this private database; the developer cannot view it. Turning sync off keeps local data. Uninstalling the app may leave the iCloud copy. Delete saved patterns in the app while sync is enabled to remove them from the synced list; small deletion markers may remain so other devices can receive those deletions."] },
         { title: "Contacts access", paragraphs: ["CallNinja does not access your contacts. A contact can still be blocked if its number matches a range you activate, so review each pattern first."] },
         { title: "Problem reports", paragraphs: [<>If you choose to report a problem, the app opens a <a href={app.reporting.url} rel="noreferrer" target="_blank">{labels.en.report}</a> draft with app, build, device, OS, and diagnostic details. You review the draft and decide whether to submit it. Submitted reports are visible to the project maintainers on GitHub.</>] },
+        { title: "Supporting the developer", paragraphs: ["In versions that let you support the developer, payments are processed by Apple. The developer does not receive the buyer's name or payment method.", "The purchase records used to unlock supporter perks are checked only on your device. They are sent to a server only when you create your cat on the Cat Planet described below."] },
+        { title: "Cat Planet", paragraphs: [
+          "Cat Planet is optional. The app sends an app purchase proof signed by Apple to the server only if a supporter agrees to create a cat. Nothing is sent when you only look around.",
+          "Stored: the number Apple creates for each app and account, the total amount supported and the monthly support expiry date, the nickname and message you write, the coat and pattern you choose, and the number of reports. Your name, email address, phone number and call contents are not received. The amount is calculated from the transaction history provided by Apple and recalculated when Apple notifies the server of a renewal or refund.",
+          "Purpose: only to find your cat again, decide its size, and show your nickname and message. It is not used for advertising or tracking.",
+          "Public: the size and look of the cat, and the nickname and message approved by the developer. The amount supported can be guessed from the size. Do not use your real name or contact details.",
+          "Retention and deletion: kept on Cloudflare servers until you delete the cat. The delete button on Cat Planet removes the stored information immediately. If you have already removed the app, contact the address below.",
+          "To report an inappropriate nickname or message, select the cat and use the report button, or contact the address below. After review the text is removed or the cat is hidden, and repeated abuse is blocked.",
+        ] },
+        { title: "Feature suggestion emails", paragraphs: ["When a supporter chooses to suggest a feature, the user's own mail app opens. Only if the user sends the email does the developer receive the email address, the message, the app version, and the iOS version.", "These are used only to review and reply to the suggestion. To have them deleted, contact the address below."] },
         { title: "Contact", paragraphs: [<>For privacy inquiries, contact <a href="mailto:coastguard2681@gmail.com">coastguard2681@gmail.com</a>.</>] },
       ],
     },
@@ -266,7 +286,7 @@ function appPrivacy(locale: Locale, id: string) {
       : id === "ytdi"
       ? pick(locale, "시행일: 2026년 10월 19일", "Effective date: October 19, 2026")
       : id === "callninja"
-      ? pick(locale, "시행일: 2026년 10월 11일", "Effective date: October 11, 2026")
+      ? pick(locale, "시행일: 2026년 12월 25일", "Effective date: December 25, 2026")
       : id === "eatwater"
       ? pick(locale, "시행일: 2026년 12월 1일", "Effective date: December 1, 2026")
       : pick(locale, "시행일: 2026년 8월 24일", "Effective date: August 24, 2026"),

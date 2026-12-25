@@ -25,6 +25,22 @@ export const planetApps: PlanetApp[] = [
       "com.spamcall070.app.supporter.monthly.5000": 5_000,
     },
   },
+  {
+    bundleId: "com.callninja.app",
+    appAppleId: 6762523084,
+    tips: {
+      "com.callninja.app.tip.1000": 1_000,
+      "com.callninja.app.tip.5000": 5_000,
+      "com.callninja.app.tip.10000": 10_000,
+      "com.callninja.app.tip.50000": 50_000,
+      "com.callninja.app.tip.100000": 100_000,
+    },
+    monthly: {
+      "com.callninja.app.supporter.monthly.1000": 1_000,
+      "com.callninja.app.supporter.monthly.3000": 3_000,
+      "com.callninja.app.supporter.monthly.5000": 5_000,
+    },
+  },
 ];
 
 export const findApp = (bundleId: unknown) => planetApps.find((app) => app.bundleId === bundleId);

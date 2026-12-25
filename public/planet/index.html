@@ -33,7 +33,7 @@ fieldset{margin:0;padding:0;border:0;min-width:0}legend,.lab{display:block;paddi
 .dots input,.chip input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
 .dots i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(40,48,31,.28)}
 .dots input:checked+i{outline:3px solid var(--accent);outline-offset:2px}.dots input:focus-visible+i,.chip input:focus-visible+span{box-shadow:0 0 0 3px #f0a040}
-.chips{display:flex;gap:6px}.chip{position:relative}.chip{flex:1 1 auto}.chip span{display:block;text-align:center;padding:0 7px;line-height:36px;border-radius:10px;background:#eef0e4;font-size:14px;font-weight:600}.chip input:checked+span{background:var(--accent);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{position:relative}.chip{flex:1 1 auto}.chip span{display:block;text-align:center;padding:0 7px;line-height:36px;border-radius:10px;background:#eef0e4;font-size:14px;font-weight:600}.chip input:checked+span{background:var(--accent);color:#fff}
 @media (max-width:759px){
  #card{left:12px;right:12px;top:max(12px,env(safe-area-inset-top));width:auto;padding:12px 14px}h1{font-size:17px}#card h1,#card #count{display:inline}#count{margin-left:8px}
  .editing #card{display:none}.owner #card{padding:4px 14px}.owner #about{position:absolute;right:14px;top:4px;margin:0}.owner #card h1,.owner #card #count{line-height:44px}.owner #talk p{margin:0 0 8px}#about{margin:0 0 -8px}
@@ -68,6 +68,7 @@ fieldset{margin:0;padding:0;border:0;min-width:0}legend,.lab{display:block;paddi
   <button id="leave" class="link" type="button">내 고양이 지우기</button>
 </form>
 <button id="view" class="main" type="button">한눈에 보기</button>
+<script src="/planet/words.js"></script>
 <script src="/planet/stage.js"></script>
 </body>
 </html>

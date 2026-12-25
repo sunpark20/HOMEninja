@@ -297,3 +297,27 @@ test("signed proofs and notifications pass, tampered or foreign ones do not", as
   await assert.rejects(trusted.ownerFromNotification(notice("Production", unsigned(renewal))), InvalidProof);
   await assert.rejects(trusted.ownerFromNotification(notice("Sandbox", signer.sign(renewal))), InvalidProof);
 });
+
+test("every app sells the same amounts under its own product ids", () => {
+  const amounts = (group) => Object.values(group).toSorted((a, b) => a - b);
+  for (const { bundleId, tips, monthly } of planetApps) {
+    assert.deepEqual(amounts(tips), [1_000, 5_000, 10_000, 50_000, 100_000]);
+    assert.deepEqual(amounts(monthly), [1_000, 3_000, 5_000]);
+    for (const [id, won] of Object.entries(tips)) assert.equal(id, `${bundleId}.tip.${won}`);
+    for (const [id, won] of Object.entries(monthly)) assert.equal(id, `${bundleId}.supporter.monthly.${won}`);
+  }
+  assert.equal(new Set(planetApps.map((one) => one.appAppleId)).size, planetApps.length);
+});
+
+test("every word on the planet page has an English version", () => {
+  const read = (name) => readFileSync(new URL(`../${name}`, import.meta.url), "utf8");
+  const [page, stage, words, looks] = ["public/planet/index.html", "public/planet/stage.js", "public/planet/words.js", "lib/planet/looks.ts"].map(read);
+  const known = new Set([...words.matchAll(/'([^']+)': '/g)].map((m) => m[1]));
+  const body = page.slice(page.indexOf("<body>"));
+  const shown = [...body.matchAll(/>([^<>]*[가-힣][^<>]*)</g), ...body.matchAll(/aria-label="([^"]*[가-힣][^"]*)"/g)].map((m) => m[1].trim());
+  const code = stage.split("\n").map((line) => line.replace(/(^|\s)\/\/.*$/, "")).join("\n");
+  const said = [...code.matchAll(/'([^'\n]*[가-힣][^'\n]*)'/g)].map((m) => m[1]).filter((text) => !["WebGL2 없음", "목록 없음"].includes(text));
+  const refused = [...looks.matchAll(/InvalidLook\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(shown.length > 10 && said.length > 40 && refused.length > 2);
+  assert.deepEqual([...shown, ...said, ...refused].filter((text) => !known.has(text)), []);
+});

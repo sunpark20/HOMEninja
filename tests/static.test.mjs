@@ -77,6 +77,14 @@ test("apps outside the stores are grouped last", () => {
   assert.ok(list.indexOf('id="personal"') > list.indexOf("GROUPS.map"));
 });
 
+test("personal apps link to their GitHub repository front page", () => {
+  const pattern = read("components/AppList.tsx").match(/outsideStore \? download\?\.replace\(\/(.+)\/, ""\) : download/)?.[1];
+  assert.ok(pattern);
+  const personal = [...read("data/apps.generated.ts").matchAll(/"url": "(https:\/\/github\.com\/sunpark20\/[^"]+\/releases[^"]*)"/g)].map((match) => match[1]);
+  assert.ok(personal.length > 0);
+  for (const url of personal) assert.match(url.replace(new RegExp(pattern), ""), /^https:\/\/github\.com\/sunpark20\/[^/]+$/, url);
+});
+
 test("reviews carry no reply permission and no reviewer names", () => {
   const reviews = read("components/Reviews.tsx");
   const snapshot = readJson("data/reviews.snapshot.json");

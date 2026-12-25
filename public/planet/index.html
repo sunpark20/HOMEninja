@@ -16,7 +16,6 @@ canvas.over{cursor:pointer}canvas.drag{cursor:grabbing}canvas:focus-visible{box-
 #mine{right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));width:308px;max-height:calc(100% - 40px);overflow:auto;padding:16px 18px 18px;display:grid;gap:14px}
 h1,h2{margin:0;font-size:20px;line-height:1.35;letter-spacing:-.02em}h2{font-size:18px}
 p{margin:0;font-size:14px;color:var(--ink2)}p:empty{display:none}
-#find{display:flex;gap:8px;margin:12px 0 8px}
 input:not([type=radio]){width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #8b937f;border-radius:12px;background:#fff;color:inherit;font:inherit}
 input::placeholder{color:#626b57;opacity:1}
 button{font:inherit;font-weight:600;line-height:1;cursor:pointer}
@@ -25,7 +24,7 @@ button{font:inherit;font-weight:600;line-height:1;cursor:pointer}
 .link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 4px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:400;text-decoration:underline;text-underline-offset:3px}#about{min-height:32px;margin-bottom:-10px}#report{flex:none}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f0a040;outline-offset:2px}
 #bar{right:max(20px,env(safe-area-inset-right));top:max(20px,env(safe-area-inset-top));width:308px;padding:10px;display:flex;flex-wrap:wrap;gap:8px}#home{flex:1}#unsaved{width:100%;padding:0 6px}
-#more{display:none}.owner #more{display:inline-flex}.owner #go,.owner:not(.searching) #find,.owner:not(.searching) #about{display:none}
+.owner #go{display:none}#go{margin-top:12px}
 #fold{float:right;margin:-8px 0 0 8px}
 #view{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom));border-radius:22px}
 fieldset{margin:0;padding:0;border:0;min-width:0}legend,.lab{display:block;padding:0;margin-bottom:6px;font-size:14px;font-weight:600}
@@ -37,7 +36,7 @@ fieldset{margin:0;padding:0;border:0;min-width:0}legend,.lab{display:block;paddi
 .chips{display:flex;gap:6px}.chip{position:relative}.chip{flex:1 1 auto}.chip span{display:block;text-align:center;padding:0 7px;line-height:36px;border-radius:10px;background:#eef0e4;font-size:14px;font-weight:600}.chip input:checked+span{background:var(--accent);color:#fff}
 @media (max-width:759px){
  #card{left:12px;right:12px;top:max(12px,env(safe-area-inset-top));width:auto;padding:12px 14px}h1{font-size:17px}#card h1,#card #count{display:inline}#count{margin-left:8px}
- #find{margin:8px 0}.editing #card{display:none}.owner #card{padding:4px 14px}.owner #more{float:right}.owner #card h1,.owner #card #count{line-height:44px}.owner #talk p{margin:0 0 8px}#about{margin:0 0 -8px}
+ .editing #card{display:none}.owner #card{padding:4px 14px}.owner #about{position:absolute;right:14px;top:4px;margin:0}.owner #card h1,.owner #card #count{line-height:44px}.owner #talk p{margin:0 0 8px}#about{margin:0 0 -8px}
  #mine{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:70%;gap:9px;padding:14px}
  #texts{grid-template-columns:1fr 1fr;gap:8px}#mine h2,#grown,#monthly{display:inline;font-size:14px}#mine h2{margin-right:6px}#mine legend,#mine .lab{margin-bottom:3px}.dots label{height:34px}
  #bar{left:12px;right:12px;top:auto;bottom:max(12px,env(safe-area-inset-bottom));width:auto}
@@ -49,8 +48,6 @@ fieldset{margin:0;padding:0;border:0;min-width:0}legend,.lab{display:block;paddi
 <canvas id="space" tabindex="0" role="img"></canvas>
 <section id="card" class="card">
   <h1>고양이 행성</h1> <p id="count"></p>
-  <button id="more" class="link" type="button" aria-expanded="false" aria-controls="find">다른 고양이 찾기</button>
-  <form id="find" role="search"><input id="name" type="search" autocomplete="off" enterkeyhint="search" aria-label="별명으로 고양이 찾기" placeholder="별명으로 찾기"><button class="soft">찾기</button></form>
   <button id="go" class="main wide" type="button">내 고양이 바로가기</button>
   <div id="talk"><p id="said" role="status"></p><button id="report" class="link" type="button" hidden>신고</button></div>
   <a class="link" id="about" href="https://homeninja.vercel.app/ko/privacy/spamcall070">개인정보·문의</a>

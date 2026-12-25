@@ -1,5 +1,6 @@
 // 이 순서를 바꾸면 안 된다. quiet-random이 Apple 라이브러리보다 먼저 실행돼야 한다.
 import "./quiet-random.ts";
+import { env as deployed } from "cloudflare:workers";
 import { Environment } from "@apple/app-store-server-library";
 import { createApple, warmUp } from "../lib/planet/apple.ts";
 import { handlers } from "../lib/planet/http.ts";
@@ -8,7 +9,7 @@ import { createPlanet, type Database } from "../lib/planet/planet.ts";
 delete (globalThis.crypto as Partial<Crypto>).getRandomValues;
 
 // 깨어나는 동안의 계산은 요청마다 10ms인 무료 제한에 들지 않는다. 무거운 인증서 확인을 여기서 해 둔다.
-await warmUp();
+await warmUp(appleKey(deployed as Env));
 
 type Statement = { bind(...values: unknown[]): Statement; all(): Promise<{ results: Record<string, unknown>[] }> };
 
@@ -24,10 +25,13 @@ type Env = {
   PLANET_ADMIN_PASSWORD?: string;
 };
 
+function appleKey({ APPLE_IAP_KEY: key, APPLE_IAP_KEY_ID: keyId, APPLE_IAP_ISSUER_ID: issuerId }: Env) {
+  return key && keyId && issuerId ? { key, keyId, issuerId } : null;
+}
+
 function open(env: Env) {
   const secret = env.PLANET_SECRET ?? (env.LOCAL ? "local-only" : "");
   if (!secret) throw new Error("PLANET_SECRET이 없습니다.");
-  const { APPLE_IAP_KEY: key, APPLE_IAP_KEY_ID: keyId, APPLE_IAP_ISSUER_ID: issuerId } = env;
   const db: Database = {
     query: async (sql, values = []) => ({ rows: (await env.DB.prepare(sql).bind(...values).all()).results }),
   };
@@ -35,7 +39,7 @@ function open(env: Env) {
     db,
     secret,
     // 폐기 조회는 끈다. Apple의 조회 서버가 Workers의 요청을 거절한다. 서명과 Apple 인증서 사슬은 그대로 확인한다.
-    apple: createApple({ allowsLocal: Boolean(env.LOCAL), key: key && keyId && issuerId ? { key, keyId, issuerId } : null, checksOnline: false }),
+    apple: createApple({ allowsLocal: Boolean(env.LOCAL), key: appleKey(env), checksOnline: false }),
     shows: env.LOCAL ? Environment.XCODE : Environment.PRODUCTION,
   });
 }

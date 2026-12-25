@@ -8,7 +8,7 @@ import {
 import type { Validator } from "@apple/app-store-server-library/dist/models/Validator";
 import { APPLE_ROOT_G3 } from "./apple-root.ts";
 import { APPLE_SAMPLE } from "./apple-sample.ts";
-import { findApp, type PlanetApp } from "./apps.ts";
+import { findApp, planetApps, type PlanetApp } from "./apps.ts";
 import type { Donation } from "./donations.ts";
 
 /** 고양이의 주인. appTransactionId는 Apple이 계정과 앱마다 하나씩 주며 다시 설치해도 같다. */
@@ -175,7 +175,9 @@ export function createApple({ allowsLocal, key, roots = [APPLE_ROOT_G3], checksO
 }
 
 /** Apple이 지금 쓰는 인증서를 미리 확인해 둔다. 실패해도 요청이 올 때 처음부터 확인하므로 괜찮다. */
-export async function warmUp() {
-  const apple = createApple({ allowsLocal: false, key: null, checksOnline: false });
+export async function warmUp(key: Key | null = null) {
+  const apple = createApple({ allowsLocal: false, key, checksOnline: false });
+  // Apple에 물어보는 준비까지만 하고 끝난다. Workers는 깨어나는 동안 밖으로 연결하지 못한다.
+  if (key) await apple.history({ app: planetApps[0], environment: Environment.PRODUCTION, appTransactionId: "0" }, []).catch(() => null);
   return apple.ownerFromNotification(APPLE_SAMPLE).then(() => true, () => false);
 }

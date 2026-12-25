@@ -362,19 +362,9 @@ canvas.onkeydown = e => {
   e.preventDefault()
 }
 
-// ── 이름 찾기와 안내 ──
-let asked = '', turnOf = 0
+// ── 안내 ──
 const real = () => cats.filter(c => !c.house)
 let count = 0                                                     // 행성에 사는 모든 고양이. 다 그리지 못할 만큼 많을 수 있다
-$('find').onsubmit = e => {
-  e.preventDefault(); const text = $('name').value.trim().replace(/\s+/g, '').toLowerCase(); if (!text) return
-  const found = cats.filter(c => c.name?.toLowerCase().includes(text)).sort((a, b) => (b.name.toLowerCase() === text) - (a.name.toLowerCase() === text))
-  turnOf = text === asked ? (turnOf + 1) % Math.max(1, found.length) : 0; asked = text
-  if (!found.length) return $('said').textContent = '그 별명의 고양이가 없습니다.'
-  flyTo(found[turnOf]); if (found.length > 1) $('said').textContent += ` (${turnOf + 1}/${found.length})`
-  if (W < 760) $('name').blur()
-}
-$('name').oninput = () => asked = ''
 $('view').onclick = flyOut
 $('go').onclick = () => { if (me) flyTo(me); else $('said').textContent = '앱의 개발자 후원 화면에서 들어오면 내 고양이를 만날 수 있습니다.' }
 const won = n => n.toLocaleString() + '원', times = n => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n)).toLocaleString()
@@ -395,7 +385,6 @@ let opened = false, unsaved = false
 $('home').onclick = () => flyTo(me)
 $('open').onclick = () => { opened = true; flyTo(me); $('fold').focus() }
 $('fold').onclick = () => { opened = false; told(); $('open').focus() }
-$('more').onclick = () => { const on = document.body.classList.toggle('searching'); $('more').setAttribute('aria-expanded', on); $('more').textContent = on ? '닫기' : '다른 고양이 찾기'; resize(); if (on) $('name').focus() }
 function grown() { $('grown').textContent = `지금까지 ${won(me.total)}, 처음 키의 ${times(me.tall)}배입니다.`; $('wordrow').hidden = !me.monthly || me.muted; $('nickrow').hidden = me.muted; $('monthly').textContent = me.monthly ? '월 후원 중이라 매달 저절로 자랍니다.' : '월 후원 고양이는 매달 자라고, 한마디를 남길 수 있습니다.'; $('inkrow').hidden = !me.mark }
 function form() {
   const dots = (key, list) => list.map(([n, c], i) => `<label title="${n}"><input type="radio" name="${key}" value="${i}" aria-label="${n}"${me[key] === i ? ' checked' : ''}><i style="background:${c}"></i></label>`).join('')

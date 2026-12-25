@@ -22,6 +22,22 @@ export type HomeDictionary = {
     personal: string;
     personalNote: string;
   };
+  reviews: {
+    title: string;
+    previous: string;
+    next: string;
+    play: string;
+    pause: string;
+    expand: string;
+    close: string;
+    app: string;
+    allApps: string;
+    rating: string;
+    allRatings: string;
+    stars: string;
+    reply: string;
+    none: string;
+  };
   support: {
     title: string;
     total: string;

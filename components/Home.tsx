@@ -1,15 +1,23 @@
 import Link from "next/link";
 import { apps } from "@/data/apps";
-import { dictionaries, localePath, locales, type Locale } from "@/i18n";
+import { getReviews } from "@/data/get-reviews";
+import { dictionaries, localePath, locales, localizedAppName, type Locale } from "@/i18n";
 import AppList from "./AppList";
+import Reviews from "./Reviews";
 import SupportDrawer from "./SupportDrawer";
 import { donations, formatKRW, sumKRW, supportLinks } from "@/data/support";
 
 const ISSUE_FORM_URL = "https://github.com/sunpark20/errorreport/issues/new/choose";
 
-export default function Home({ locale }: { locale: Locale }) {
+export default async function Home({ locale }: { locale: Locale }) {
   const dictionary = dictionaries[locale];
   const listed = apps.filter((app) => app.status !== "retired");
+  const reviews = await getReviews();
+  // 리뷰의 앱 이름은 목록과 같게 쓴다. App Store 링크 끝의 번호로 짝을 찾는다.
+  const appNames = Object.fromEntries(apps.flatMap((app) => app.downloads.flatMap(({ url }) => {
+    const id = url?.match(/\/id(\d+)$/)?.[1];
+    return id ? [[id, localizedAppName(app, locale)]] : [];
+  })));
   return (
     <>
       <header className="h-header">
@@ -37,6 +45,7 @@ export default function Home({ locale }: { locale: Locale }) {
       <div className="h-main">
         <AppList apps={listed} dictionary={dictionary} locale={locale} />
       </div>
+      <Reviews appNames={appNames} locale={locale} reviews={reviews} t={dictionary.reviews} />
       <SupportDrawer
         dictionary={dictionary}
         links={supportLinks}

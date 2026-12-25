@@ -77,6 +77,22 @@ test("apps outside the stores are grouped last", () => {
   assert.ok(list.indexOf('id="personal"') > list.indexOf("GROUPS.map"));
 });
 
+test("reviews carry no reply permission and no reviewer names", () => {
+  const reviews = read("components/Reviews.tsx");
+  const snapshot = readJson("data/reviews.snapshot.json");
+
+  // 답글 등록은 리뷰 도구의 답글 칸만 한다. 홈의 코드가 직접 보내지 않는다.
+  assert.doesNotMatch(reviews, /api\/reply|method:|credentials:|dangerouslySetInnerHTML/);
+  assert.match(reviews, /event\.origin !== REVIEWS_ORIGIN/);
+  // 관리자 표시가 없는 방문자는 리뷰 도구에 묻지 않는다.
+  assert.match(reviews, /if \(!document\.cookie\.split\("; "\)\.includes\("reviewer=1"\)\) return;/);
+  assert.match(read("data/get-reviews.ts"), /revalidate: 600/);
+  for (const review of snapshot) {
+    assert.deepEqual(Object.keys(review), ["key", "appId", "app", "rating", "title", "body", "date", "country", "reply"]);
+    assert.match(review.key, /^[0-9a-f]{20}$/);
+  }
+});
+
 test("home language follows the country and falls back to English", () => {
   const expected = { KR: "ko", CN: "zh-Hans", JP: "ja", BR: "pt-BR", DE: "de", US: "en", FR: "en", TW: "en" };
   for (const [country, locale] of Object.entries(expected)) assert.equal(homeLocaleFor(country), locale, country);
@@ -106,7 +122,7 @@ test("village features and TMT are removed", () => {
 
 test("homepage stays self-hosted without email links", () => {
   const css = read("app/globals.css");
-  const homeFiles = ["Home", "AppList", "SupportSection", "SupportDrawer"]
+  const homeFiles = ["Home", "AppList", "Reviews", "SupportSection", "SupportDrawer"]
     .map((name) => read(`components/${name}.tsx`))
     .join("\n");
 

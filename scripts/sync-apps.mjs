@@ -12,10 +12,12 @@ const shippingRoot = process.env.SHIPPING_ROOT
 const outputPath = path.join(repositoryRoot, "data/apps.generated.ts");
 const issueUrl = "https://github.com/sunpark20/errorreport/issues/new";
 const expectedIDs = new Set([
+  "airmouse",
   "bip0039",
   "book",
   "breaklock-timer",
   "callninja",
+  "coinflip",
   "earth",
   "eatwater",
   "gnomon",

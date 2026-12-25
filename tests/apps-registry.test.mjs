@@ -4,10 +4,12 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const expectedIDs = [
+  "airmouse",
   "bip0039",
   "book",
   "breaklock-timer",
   "callninja",
+  "coinflip",
   "earth",
   "eatwater",
   "gnomon",

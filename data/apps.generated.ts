@@ -3,6 +3,40 @@ import type { AppRegistryEntry } from "./apps";
 
 export const generatedApps: AppRegistryEntry[] = [
   {
+    "id": "airmouse",
+    "displayName": "AirMouse - Hand Gesture",
+    "displayNameKo": "AirMouse",
+    "taglineKo": "Mac 카메라 앞에서 한 손으로 커서를 움직이고 클릭하는 앱",
+    "taglineEn": "Move and click the pointer with one hand using your Mac's camera",
+    "platforms": [
+      "macos"
+    ],
+    "minOS": "macOS 14.0+",
+    "version": "1.0.0",
+    "status": "released",
+    "updatedAt": "2026.12",
+    "downloads": [
+      {
+        "platform": "macos",
+        "url": "https://apps.apple.com/app/id6836360047",
+        "distribution": "store",
+        "label": "Mac App Store"
+      }
+    ],
+    "web": {
+      "privacy": "https://homeninja.vercel.app/privacy/airmouse",
+      "support": "https://homeninja.vercel.app/support/airmouse"
+    },
+    "reporting": {
+      "template": "airmouse-bug.yml",
+      "locales": [
+        "ko",
+        "en"
+      ],
+      "url": "https://github.com/sunpark20/errorreport/issues/new?template=airmouse-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown"
+    }
+  },
+  {
     "id": "bip0039",
     "displayName": "BIP-0039 Mnemonic",
     "displayNameKo": "BIP-0039 Mnemonic",
@@ -46,9 +80,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "ios"
     ],
     "minOS": "iOS 17.0+",
-    "version": "1.0.2",
+    "version": "1.0.11",
     "status": "released",
-    "updatedAt": "2026.10",
+    "updatedAt": "2026.12",
     "downloads": [
       {
         "platform": "ios",
@@ -79,10 +113,10 @@ export const generatedApps: AppRegistryEntry[] = [
     "platforms": [
       "macos"
     ],
-    "minOS": "macOS 12.0+",
-    "version": "1.9.1",
+    "minOS": "macOS 15.0+",
+    "version": "1.10.4",
     "status": "released",
-    "updatedAt": "2026.10",
+    "updatedAt": "2026.12",
     "downloads": [
       {
         "platform": "macos",
@@ -114,9 +148,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "ios"
     ],
     "minOS": "iOS 16.0+",
-    "version": "1.0",
+    "version": "1.2",
     "status": "released",
-    "updatedAt": "2026.08",
+    "updatedAt": "2026.10",
     "downloads": [
       {
         "platform": "ios",
@@ -136,6 +170,40 @@ export const generatedApps: AppRegistryEntry[] = [
         "en"
       ],
       "url": "https://github.com/sunpark20/errorreport/issues/new?template=callninja-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown"
+    }
+  },
+  {
+    "id": "coinflip",
+    "displayName": "Flip·coin",
+    "displayNameKo": "동전·던지기",
+    "taglineKo": "앞면과 뒷면을 직접 써넣고 던져서 정하는 동전 앱",
+    "taglineEn": "Write on both sides, then flip a coin to decide",
+    "platforms": [
+      "ios"
+    ],
+    "minOS": "iOS 18.0+",
+    "version": "1.0.1",
+    "status": "released",
+    "updatedAt": "2026.12",
+    "downloads": [
+      {
+        "platform": "ios",
+        "url": "https://apps.apple.com/app/id6841043770",
+        "distribution": "store",
+        "label": "App Store"
+      }
+    ],
+    "web": {
+      "privacy": "https://homeninja.vercel.app/privacy/coinflip",
+      "support": "https://homeninja.vercel.app/support/coinflip"
+    },
+    "reporting": {
+      "template": "coinflip-bug.yml",
+      "locales": [
+        "ko",
+        "en"
+      ],
+      "url": "https://github.com/sunpark20/errorreport/issues/new?template=coinflip-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown"
     }
   },
   {
@@ -182,9 +250,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "ios"
     ],
     "minOS": "iOS 26.0+",
-    "version": "1.2",
+    "version": "1.5",
     "status": "released",
-    "updatedAt": "2026.08",
+    "updatedAt": "2026.12",
     "downloads": [
       {
         "platform": "ios",
@@ -216,13 +284,13 @@ export const generatedApps: AppRegistryEntry[] = [
       "macos"
     ],
     "minOS": "macOS 15.0+, Apple Silicon",
-    "version": "1.8.2",
+    "version": "1.9.0",
     "status": "released",
-    "updatedAt": "2026.11",
+    "updatedAt": "2026.12",
     "downloads": [
       {
         "platform": "macos",
-        "url": "https://github.com/sunpark20/gnomon/releases/tag/v1.8.2",
+        "url": "https://github.com/sunpark20/gnomon/releases/tag/v1.9.0",
         "distribution": "direct",
         "label": "macOS 다운로드"
       }
@@ -250,9 +318,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "android"
     ],
     "minOS": "iOS 17.0+, Android 7.0+",
-    "version": "1.0",
+    "version": "2.0.1",
     "status": "released",
-    "updatedAt": "2026.08",
+    "updatedAt": "2026.09",
     "downloads": [
       {
         "platform": "ios",
@@ -317,9 +385,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "ios"
     ],
     "minOS": "iOS 18.0+",
-    "version": "2.01",
+    "version": "4.0",
     "status": "released",
-    "updatedAt": "2026.08",
+    "updatedAt": "2026.12",
     "downloads": [
       {
         "platform": "ios",
@@ -336,7 +404,8 @@ export const generatedApps: AppRegistryEntry[] = [
       "template": "snapcart-bug.yml",
       "locales": [
         "ko",
-        "en"
+        "en",
+        "ja"
       ],
       "url": "https://github.com/sunpark20/errorreport/issues/new?template=snapcart-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown"
     }
@@ -351,9 +420,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "ios"
     ],
     "minOS": "iOS 16.0+",
-    "version": "1.3",
+    "version": "1.5",
     "status": "released",
-    "updatedAt": "2026.08",
+    "updatedAt": "2026.12",
     "downloads": [
       {
         "platform": "ios",
@@ -419,9 +488,9 @@ export const generatedApps: AppRegistryEntry[] = [
       "windows"
     ],
     "minOS": "macOS 10.15+, Windows 10·11 64-bit",
-    "version": "1.5.4",
+    "version": "1.5.7",
     "status": "released",
-    "updatedAt": "2026.08",
+    "updatedAt": "2026.11",
     "downloads": [
       {
         "platform": "macos",

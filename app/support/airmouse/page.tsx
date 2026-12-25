@@ -10,7 +10,7 @@ export default function Support() {
     <p><strong>커서가 움직이지 않아요.</strong> 시스템 설정 &gt; 개인정보 보호 및 보안 &gt; 손쉬운 사용에서 AirMouse가 켜져 있는지 확인하고 앱을 다시 실행해 주세요.</p>
     <p><strong>클릭이 너무 잘 되거나 안 돼요.</strong> 설정 창에서 엄지 접힘·펴짐 기준과 접힘 유지 시간, 새끼 굽힘 기준을 조절할 수 있습니다. 지금 값이 함께 표시됩니다.</p>
     <p><strong>손을 잘 못 찾아요.</strong> 밝은 곳에서 손 전체가 카메라에 보이게 해 주세요.</p>
-    <p><a className="underline" href="https://github.com/sunpark20/errorreport/issues/new">오류 신고</a> · 공개 이슈이므로 개인정보를 포함하지 마세요.</p>
+    <p><a className="underline" href="https://github.com/sunpark20/errorreport/issues/new?template=airmouse-bug.yml&version=unknown&build=unknown&os=unknown&device=unknown&diagnostics=unknown">오류 신고</a> · 공개 이슈이므로 개인정보를 포함하지 마세요.</p>
     <h2 className="text-lg font-medium" style={{color:"var(--c-heading)"}}>English</h2>
     <p>Open the app and allow Camera and Accessibility access to start practice. Turn control on or off with the rock-star gesture (index and little fingers extended, middle and ring fingers folded) or the switch in the camera window. Face your palm to the camera to move the pointer, fold your thumb to click, and curl your little finger to right-click. Make a fist to pause the pointer; hold it for 0.7 seconds to return the pointer to the center of the display.</p>
     <p><strong>The pointer does not move.</strong> Make sure AirMouse is enabled in System Settings &gt; Privacy &amp; Security &gt; Accessibility, then quit AirMouse and open it again.</p>
